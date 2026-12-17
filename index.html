@@ -230,7 +230,7 @@ button.gc.sel{outline:3px solid #2f6fd6;outline-offset:-3px}
 @keyframes gflash{0%,100%{box-shadow:none}30%,70%{box-shadow:0 0 0 3px var(--bad)}}
 .gridT .fl,.gridT .fl button{animation:gflash 1.4s ease 1}
 .gridT td.nm.flb{animation:gflash 1.4s ease 1;border-radius:7px}
-.gtool{display:grid;grid-template-columns:repeat(4,1fr) 42px;gap:5px;margin-bottom:8px}
+.gtool{display:grid;grid-template-columns:repeat(4,1fr) 42px 42px;gap:5px;margin-bottom:8px}
 .gtool button{min-height:42px;padding:4px 4px;font-size:.8rem;margin:0}
 .ghelp{margin:0 0 8px;border-top:0;padding-top:0}
 .ghelp summary{padding:4px 0;font-size:.85rem}
@@ -241,7 +241,7 @@ body.gfull{overflow:hidden}
 #gridCard.full>summary{display:none}
 #gridView{display:none}
 #gridCard.full #gridView{display:block}
-#gridCard.full .gtool{grid-template-columns:repeat(5,1fr) 40px}
+#gridCard.full .gtool{grid-template-columns:repeat(5,1fr) 40px 40px}
 #gridCard.full>.in{padding:0}
 body.gfull #msg{position:fixed;top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:8px;right:8px;z-index:60}
 #gridCard.full .gtool{position:sticky;top:-8px;z-index:3;background:var(--card);padding:6px 0}
@@ -327,6 +327,26 @@ table.imgtbl td.bad{background:#f6c9c4;color:#8a1b13}
 table.imgtbl input{width:100%;border:0;background:transparent;text-align:center;font:inherit;font-weight:inherit;color:inherit;min-height:42px;padding:0 2px;border-radius:0}
 table.imgtbl input::placeholder{color:#7b7b7b}
 .xt{margin:4px 0 8px;font-size:1.05rem;color:var(--brand)}
+.lastLog{font-size:.84rem;line-height:1.7;margin:-2px 0 8px;padding:6px 10px;border:1px dashed #b5a986;border-radius:10px;background:var(--bg)}
+.lastLog:empty{display:none}.lastLog b{color:#6d6149}
+.lastLog button{min-height:28px;padding:0 10px;font-size:.78rem;margin-inline-start:6px}
+@keyframes chgk{0%{box-shadow:0 0 0 0 rgba(194,65,12,.9)}100%{box-shadow:0 0 0 7px rgba(194,65,12,0)}}
+button.gc.chg{animation:chgk .7s ease-out 1}
+@keyframes pOk{0%,60%{background:#cfe9d8;color:#1d7a46}100%{}}
+@keyframes pBad{0%,60%{background:#f6c9c3;color:#b42318}100%{}}
+.gridT td.gc2.pOk{animation:pOk 1.2s ease 1}.gridT td.gc2.pBad{animation:pBad 1.2s ease 1}
+.gridT td.gc2{cursor:pointer}
+.gridT th.nowH{color:#c2410c;font-weight:800}
+.gridT th.nowH::after{content:'●';display:block;font-size:.5rem;line-height:1}
+#gcMenu small.ok{color:#1d7a46;font-weight:700;margin-inline-start:6px}#gcMenu small.bad{color:#b42318;font-weight:700;margin-inline-start:6px}
+#gcMenu .rw{display:flex;align-items:center;gap:6px;justify-content:space-between;font-size:.88rem;padding:2px 2px}
+#gcMenu .rw button{min-height:34px;padding:0 10px;font-size:.78rem;margin:0}
+.gopt{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0 0 6px}
+.gopt button{min-height:40px;margin:0;font-size:.82rem}
+.gopt button.on{background:#6d6149;color:#fff;border-color:#6d6149}
+#gDraft{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 6px;padding:7px 9px;border-radius:10px;background:#fff4d6;border:1px solid #e0c36a;font-size:.85rem;position:sticky;top:0;z-index:4}
+#gDraft[hidden]{display:none}#gDraft span{flex:1;min-width:140px;line-height:1.4}
+#gDraft button{min-height:36px;margin:0;padding:0 12px;font-size:.82rem}
 .tBox{background:var(--brand-soft);border-radius:10px;padding:10px;margin-bottom:10px}
 .tBox>label{display:block;font-weight:700;margin-bottom:4px}
 .tBox>input{width:100%;box-sizing:border-box;min-height:44px;font-size:16px}
@@ -506,6 +526,7 @@ body:not(.simple) .advSum{display:none}
       <p class="note" style="margin:6px 0 0">يُثبَّت كل فرد 🔒 على حالته في الساعة المختارة، ثم يوزّع النظام بقية الساعات ويرتّب الأسماء حسب ترتيب الراحة. يمكنك التراجع بزر «تراجع».</p>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="sec" id="reverseNames" type="button" style="flex:1 1 45%">عكس الجدول (قلب الترتيب)</button><button class="sec" id="rotateNext" type="button" style="flex:1 1 45%">🔄 جدول الغد (تدوير)</button></div>
+    <div id="lastLog" class="lastLog"></div>
     <p class="note adv" style="margin-top:0">«جدول الغد (تدوير)»: من ارتاح أولاً اليوم يرتاح أخيراً غداً، وتتوزع الأفضلية بين الأفراد.</p>
     <div id="namesList" class="people"></div>
     <button type="button" class="sec" id="supAdd" style="width:100%;margin-top:8px">＋ فرد مساند لساعات محددة</button>
@@ -564,12 +585,17 @@ body:not(.simple) .advSum{display:none}
   <details class="card fold noprint" id="gridCard">
     <summary>✋ ترتيب الساعات يدوياً (تعديل الجدول)</summary>
     <div class="in">
-    <div class="gtool"><button class="sec" id="gridCmp" type="button">▦ مضغوط</button><button class="sec" id="gridFlip" type="button">⇅ قلب</button><button class="sec" id="gridFull" type="button">⛶ ملء الشاشة</button><button class="sec" id="gridView" type="button">👁 معاينة</button><button type="button" class="sec fitBtn" data-fit="gridTable" data-short="1">⤢ ملاءمة</button><button class="sec" id="gridMore" type="button" aria-label="المزيد">⋯</button></div>
+    <div class="gtool"><button class="sec" id="gridCmp" type="button">▦ مضغوط</button><button class="sec" id="gridFlip" type="button">⇅ قلب</button><button class="sec" id="gridFull" type="button">⛶ ملء الشاشة</button><button class="sec" id="gridView" type="button">👁 معاينة</button><button type="button" class="sec fitBtn" data-fit="gridTable" data-short="1">⤢ ملاءمة</button><button class="sec" id="gridUndo" type="button" aria-label="تراجع">↩</button><button class="sec" id="gridMore" type="button" aria-label="المزيد">⋯</button></div>
+    <div class="gopt"><button type="button" class="sec" id="gDraftBtn">📝 وضع المسودة</button><button type="button" class="sec" id="gAutoBtn">🔧 إصلاح تلقائي</button></div>
+    <div id="gDraft" hidden></div>
     <button class="danger big" id="gridFix" type="button" hidden style="margin:0 0 8px">🩹 اقترح حلاً للنقص</button>
     <details class="more ghelp"><summary>ℹ️ طريقة الاستخدام</summary>
       <ul class="note" style="margin:4px 0 0;padding-inline-start:18px">
         <li><b>ضغطة على الخانة:</b> تبديل بين «عمل» و«راحة».</li>
         <li><b>ضغطة مطوّلة على الخانة:</b> راحة كاملة أو نصف ساعة (أول/آخر 30 دقيقة)، تبديل مع فرد آخر في نفس الساعة، نقل الراحة إلى ساعة أخرى، أو تثبيت الخانة 🔒.</li>
+        <li><b>ضغطتين سريعة على خانة راحة:</b> نقل الراحة لساعة ثانية مباشرة.</li>
+        <li><b>ضغطة على رقم العدد تحت الساعة:</b> مين في راحة فيها، وترجّع أي واحد للعمل.</li>
+        <li><b>↩ فوق الجدول:</b> تراجع عن آخر تعديل.</li>
         <li><b>ضغطة على اسم الفرد:</b> عمل كامل الوردية، إعادة توزيع راحته تلقائياً، أو تبديل جدوله كاملاً مع فرد آخر.</li>
         <li><b>الخانة المثبّتة 🔒</b> تبقى كما هي عند «إنشاء الجدول» أو إعادة التوزيع التلقائي.</li>
         <li>أي نقص في التغطية أو تجاوز لحد العمل المتصل يُنبَّه عليه فوراً، مع زر «اقترح حلاً».</li>
@@ -1932,16 +1958,51 @@ function reverseTable() {
   const r = doGenerate(); save(); renderAll();
   msg(('تم عكس الجدول: صار الأول أخيراً والأخير أولاً في الراحة وفي المنصات الأخرى. ' + r.notes.join(' ')).trim(), r.level === 'ok' ? 'ok' : r.level);
 }
+function lastStats() {
+  const cnt = {}, last = {}; (S.lastLog || []).forEach((e, i) => (e.n || []).forEach(n => { const k = lc(n); cnt[k] = (cnt[k] || 0) + 1; last[k] = i; }));
+  return { cnt: k => cnt[lc(k)] || 0, last: k => (lc(k) in last) ? last[lc(k)] : -1 };
+}
+// give the last-hour rest to whoever has had it least (then longest ago), by swapping whole rows between people with identical settings
+function fairLastHour() {
+  const LH = 7, restsLast = id => hourCover(id, LH) > 0, st = lastStats();
+  const sig = p => JSON.stringify([winH(p), !!p.w3, !!p.sp, effNoRest(p), p.extra || 0]);
+  const exIds = new Set((S.exclude || []).flat());
+  const L = S.people.filter(p => restsLast(p.id));
+  if (!L.length || !(S.lastLog || []).length) return L.map(p => p.name);
+  const idx = new Map(S.people.map((p, i) => [p.id, i]));
+  const rank = S.people.filter(p => presentAt(p, LH) && !effNoRest(p)).sort((a, b) => st.cnt(a.name) - st.cnt(b.name) || st.last(a.name) - st.last(b.name) || idx.get(a.id) - idx.get(b.id));
+  const want = rank.slice(0, L.length), wantIds = new Set(want.map(p => p.id));
+  const outs = L.filter(p => !wantIds.has(p.id)).sort((a, b) => st.cnt(b.name) - st.cnt(a.name) || st.last(b.name) - st.last(a.name));
+  const ins = want.filter(p => !restsLast(p.id)), used = new Set();
+  outs.forEach(o => {
+    if (exIds.has(o.id)) return;
+    const i = ins.find(x => !used.has(x.id) && !exIds.has(x.id) && sig(x) === sig(o)); if (!i) return;
+    used.add(i.id); S.breaks.forEach(b => { if (b.person === o.id) b.person = i.id; else if (b.person === i.id) b.person = o.id; });
+  });
+  return S.people.filter(p => restsLast(p.id)).map(p => p.name);
+}
+function renderLastLog() {
+  const el = $('lastLog'); if (!el) return;
+  const L0 = S.lastLog || []; if (!L0.length) { el.innerHTML = ''; return; }
+  const st = lastStats(), ppl = S.people.slice().sort((a, b) => st.cnt(b.name) - st.cnt(a.name));
+  el.innerHTML = `🕘 راحة آخر ساعة في آخر ${L0.length} ${L0.length === 1 ? 'يوم' : 'أيام'}: ` + ppl.map(p => `${esc(p.name)} <b>${st.cnt(p.name)}</b>`).join('، ') + `<button type="button" class="sec" id="lastLogClr">تصفير</button>`;
+}
 function rotateNext() {
   if (S.people.length < 2) return msg('أضف اسمين على الأقل.', 'warn');
   if (!S.breaks.length) return msg('أنشئ الجدول أولاً ثم دوّره للغد.', 'warn');
-  snapshot(); S.swaps = [];
+  snapshot(); S.swaps = []; const hadLocks = Object.keys(S.locks || {}).length > 0; S.locks = {}; S.batchH = null;
+  const LH = 7, restsLast = id => hourCover(id, LH) > 0;
+  const todayLast = S.people.filter(p => restsLast(p.id)).map(p => p.name);
+  if (!Array.isArray(S.lastLog)) S.lastLog = [];
+  if (todayLast.length) S.lastLog = S.lastLog.concat([{ t: Date.now(), n: todayLast }]).slice(-60);
   const first = {}; S.breaks.forEach(b => { if (!(b.person in first) || b.s < first[b.person]) first[b.person] = b.s; });
   const key = (p, i) => [(p.id in first) ? first[p.id] : 9999, i];
   const arr = S.people.map((p, i) => ({ p, i, k: key(p, i) })).sort((x, y) => (y.k[0] - x.k[0]) || (x.i - y.i));
   S.people = arr.map(x => x.p);
-  const r = doGenerate(); save(); renderAll();
-  msg(('تم تدوير الأسماء: من ارتاح أولاً صار آخراً، وأُنشئ جدول الغد. ' + r.notes.join(' ')).trim(), r.level === 'ok' ? 'ok' : r.level);
+  const r = doGenerate();
+  const fair = fairLastHour();
+  save(); renderAll();
+  msg(('تم تدوير الأسماء: من ارتاح أولاً صار آخراً، وأُنشئ جدول الغد.' + (hadLocks ? ' أُلغي تثبيت خانات اليوم 🔒.' : '') + (fair.length ? ' راحة آخر ساعة بكرة بالدور: ' + fair.join('، ') + '.' : '') + ' ' + r.notes.join(' ')).trim(), r.level === 'ok' ? 'ok' : r.level);
 }
 function clearAssign() { snapshot(); S.slots.forEach(sl => { sl.cells = {}; }); save(); renderAll(); msg('تم مسح الأسماء من المنصات الأخرى.', 'ok'); }
 function setAssign(slotId, postId, val) {
@@ -2410,7 +2471,7 @@ if (IS_IOS) document.addEventListener('scroll', e => { const w = e.target; if (w
 function renderAll() {
   renderSettings(); renderCap(); renderTargetHint(); renderNames(); renderSuggest();
   const A = Engine.analyze(cfgE(), ids(), S.breaks);
-  renderStatus(A); renderStats(A); renderExDateNote(); renderTitleBox(); renderMain(A); renderSwNotes(); renderGrid(A); renderCovBar(A); renderRestList(A); renderPosts(); renderCover(A); renderPersons(A);
+  renderStatus(A); renderStats(A); renderExDateNote(); renderTitleBox(); renderMain(A); renderSwNotes(); renderLastLog(); renderGrid(A); renderCovBar(A); renderRestList(A); renderPosts(); renderCover(A); renderPersons(A);
   applyFit(); pinAll(); $('undo').disabled = undoStack.length === 0; $('qUndo').classList.toggle('dim', undoStack.length === 0 && redoStack.length === 0); $('qUndo').classList.toggle('canRedo', redoStack.length > 0); renderGenBadge(A);
 }
 
@@ -2531,11 +2592,91 @@ function gridCheck(h, pids) {
   });
   return warn;
 }
-function gridDone(h, pids, okText) {
-  save(); renderAll();
+var gFlash = null, draftOn = false, draftU = 0, draftN = 0, draftP = new Set();
+function renderDraft() {
+  const bt = $('gDraftBtn'), ab = $('gAutoBtn'), bar = $('gDraft'); if (!bt) return;
+  bt.classList.toggle('on', draftOn); ab.classList.toggle('on', !!S.autoFix);
+  ab.textContent = S.autoFix ? '🔧 إصلاح تلقائي: يعمل' : '🔧 إصلاح تلقائي';
+  bar.hidden = !draftOn;
+  if (draftOn) bar.innerHTML = `<span>📝 مسودة: ${draftN ? draftN + (draftN === 1 ? ' تعديل' : ' تعديلات') : 'عدّل براحتك، بدون رسائل بعد كل ضغطة'}</span><button type="button" id="gDraftOk">✔ تم</button><button type="button" class="sec" id="gDraftCancel">↩ إلغاء الكل</button>`;
+}
+function draftStart() { draftOn = true; draftU = undoStack.length; draftN = 0; draftP = new Set(); renderDraft(); msg('وضع المسودة: عدّل كذا خانة، ولما تخلص اضغط «✔ تم» لمراجعة واحدة.', 'ok'); }
+function draftDone() {
+  const pids = [...draftP], n = draftN; draftOn = false; renderDraft();
+  if (!n) return msg('ما فيه تعديلات في المسودة.', 'ok');
+  const w = gridCheck(null, pids);
+  if (!w.length) return msg(`✔ ${n} ${n === 1 ? 'تعديل' : 'تعديلات'} بدون أي نقص أو مشكلة.`, 'ok');
+  const A = Engine.analyze(cfgE(), ids(), S.breaks), st = shortAll(A).n ? fixStep(pids) : null;
+  if (shortAll(A).d > 1) return msg(`مراجعة ${n} ${n === 1 ? 'تعديل' : 'تعديلات'}: ⚠ ` + w.join(' — '), 'bad', ['🩹 أصلح النقص كله', suggestFix]);
+  if (st) msg(`مراجعة ${n} ${n === 1 ? 'تعديل' : 'تعديلات'}: ⚠ ` + w.join(' — ') + ' · اقتراح: ' + st.label + '.', 'bad', ['✔ ' + st.label, st.run]);
+  else msg(`مراجعة ${n} ${n === 1 ? 'تعديل' : 'تعديلات'}: ⚠ ` + w.join(' — '), 'bad', shortAll(A).n ? ['🩹 اقترح حلاً', suggestFix] : null);
+}
+function draftCancel() {
+  draftOn = false;
+  if (draftN && undoStack.length > draftU) { redoStack.length = 0; S = JSON.parse(undoStack[draftU]); undoStack.length = draftU; save(); renderAll(); msg('أُلغيت كل تعديلات المسودة.', 'ok'); }
+  else { renderDraft(); msg('خرجت من وضع المسودة.', 'ok'); }
+}
+// auto-fix: after an edit that causes a shortage, apply the best moves (one undo step)
+function autoFix(pids) {
+  if (!S.autoFix) return [];
+  if (!shortAll(Engine.analyze(cfgE(), ids(), S.breaks)).n) return [];
+  snapshot(); const done = [];
+  for (let i = 0; i < 6; i++) { const st = fixStep(pids); if (!st) break; st.apply(); done.push(st.done); }
+  if (!done.length) undoStack.pop();
+  return done;
+}
+function gridDone(h, pids, okText, noAuto) {
+  const fixed = noAuto ? [] : autoFix(pids);
+  if (draftOn) { draftN++; pids.forEach(x => draftP.add(x)); }
+  gFlash = { h, pids: pids.slice() };
+  save(); renderAll(); gFlash = null; renderDraft();
+  const undoFix = ['↩ تراجع عن الإصلاح', () => undo()];
+  if (draftOn) { if (fixed.length) msg('🔧 إصلاح تلقائي: ' + fixed.join('، ') + '.', 'ok', undoFix); return; }
   const w = gridCheck(h, pids);
-  if (w.length) { try { navigator.vibrate && navigator.vibrate([30, 60, 30]); } catch (e) {} const A = Engine.analyze(cfgE(), ids(), S.breaks); msg('⚠ ' + w.join(' — '), 'bad', shortAll(A).n ? ['🩹 اقترح حلاً', suggestFix] : null); }
-  else if (okText) msg(okText, 'ok');
+  if (fixed.length && !shortAll(Engine.analyze(cfgE(), ids(), S.breaks)).n) {
+    const rest = w.filter(x => !x.startsWith('نقص'));
+    return msg('🔧 إصلاح تلقائي: ' + fixed.join('، ') + '.' + (rest.length ? ' ⚠ ' + rest.join(' — ') : ''), rest.length ? 'warn' : 'ok', undoFix);
+  }
+  if (w.length) {
+    try { navigator.vibrate && navigator.vibrate([30, 60, 30]); } catch (e) {}
+    const A = Engine.analyze(cfgE(), ids(), S.breaks), st = shortAll(A).n ? fixStep(pids) : null;
+    if (st) msg('⚠ ' + w.join(' — ') + ' · اقتراح: ' + st.label + '.', 'bad', ['✔ ' + st.label, st.run]);
+    else msg('⚠ ' + w.join(' — '), 'bad', shortAll(A).n ? ['🩹 اقترح حلاً', suggestFix] : null);
+  }
+  else { try { navigator.vibrate && navigator.vibrate(12); } catch (e) {} if (okText) msg(okText, 'ok'); }
+}
+// one concrete move that removes a shortage, preferring people that were not just edited
+function fixStep(avoid) {
+  const A0 = Engine.analyze(cfgE(), ids(), S.breaks), cur = shortAll(A0); if (!cur.n) return null;
+  let best = null;
+  A0.hours.forEach((hr, h) => {
+    if (hr.min + extraCount(h) >= hr.req) return;
+    S.people.forEach(p => {
+      if (!presentAt(p, h) || lockedAt(p.id, h) || hourCover(p.id, h) === 0) return;
+      const iv = hourIv(p.id, h);
+      for (let h2 = 0; h2 < 8; h2++) {
+        if (h2 === h || !presentAt(p, h2) || lockedAt(p.id, h2) || hourCover(p.id, h2) !== 0) continue;
+        const r = simEval(() => { setHourIv(p.id, h2, iv.map(([a, b]) => [a + (h2 - h) * 60, b + (h2 - h) * 60])); setHourIv(p.id, h, []); }, [p.id]);
+        if (!r.ok || r.d >= cur.d) continue;
+        const sc = r.d * 100 + Math.abs(h2 - h) + ((avoid || []).includes(p.id) ? 50 : 0);
+        if (!best || sc < best.sc) best = { sc, p, h, h2, iv };
+      }
+    });
+  });
+  if (!best) return null;
+  const b = best;
+  const apply = () => { setHourIv(b.p.id, b.h2, b.iv.map(([a, c]) => [a + (b.h2 - b.h) * 60, c + (b.h2 - b.h) * 60])); setHourIv(b.p.id, b.h, []); };
+  return { pid: b.p.id, label: `انقل راحة ${b.p.name} من ${clock(b.h * 60)} إلى ${clock(b.h2 * 60)}`, done: `نُقلت راحة ${b.p.name} من ${clock(b.h * 60)} إلى ${clock(b.h2 * 60)}`, apply, run: () => { snapshot(); apply(); gridDone(null, [b.p.id], `تم نقل راحة ${b.p.name} إلى ${clock(b.h2 * 60)}.`, true); } };
+}
+// 7: tap the count under an hour -> who is resting, put one back to work
+function openCntMenu(td) {
+  const h = parseInt(td.dataset.cnt, 10), A = Engine.analyze(cfgE(), ids(), S.breaks), hr = A.hours[h], m = $('gcMenu'), tot = hr.min + extraCount(h);
+  const rs = S.people.filter((p, i) => !(hr.away && hr.away[i]) && hourCover(p.id, h) > 0);
+  m.innerHTML = `<div class="hd">${L(clock(h * 60) + '–' + clock(h * 60 + 60))} · الموجود ${tot} من ${hr.req}</div>` + (rs.length ? rs.map(p => { const c = hourCover(p.id, h), lk = lockedAt(p.id, h); return `<div class="rw"><span>☕ ${esc(p.name)}${c < 60 ? ` <small>(${c}د)</small>` : ''}${lk ? ' 🔒' : ''}</span>${lk ? '' : `<button type="button" class="sec" data-cw="${p.id}" data-h="${h}">رجّعه للعمل</button>`}</div>`; }).join('') : '<div class="rw"><span>لا أحد في راحة</span></div>');
+  m.dataset.kind = 'cnt'; m.hidden = false;
+  const r = td.getBoundingClientRect(), mw = m.offsetWidth, mh = m.offsetHeight;
+  m.style.left = Math.max(8, Math.min(innerWidth - mw - 8, r.left + r.width / 2 - mw / 2)) + 'px';
+  m.style.top = (r.top - mh - 6 > 8 ? r.top - mh - 6 : r.bottom + 6) + 'px';
 }
 function setHourRest(pid, h, on) { snapshot(); applyHour(pid, h, on, true); gridDone(h, [pid]); }
 let swapSel = null, moveSel = null;
@@ -2720,10 +2861,12 @@ function gridHalf(pid, h, kind) {
 function openGcMenu(btn) {
   const pid = parseInt(btn.dataset.id, 10), h = parseInt(btn.dataset.h, 10), m = $('gcMenu'), a = h * 60;
   const cur = JSON.stringify(hourIv(pid, h)), is = iv => JSON.stringify(iv) === cur;
-  const opt = (k, t, on) => `<button type="button" class="sec ${on ? 'cur' : ''}" data-gm="${k}">${t}</button>`;
+  const s0 = shortAll(Engine.analyze(cfgE(), ids(), S.breaks)).d, lk0 = lockedAt(pid, h);
+  const eff = iv => { if (lk0 || is(iv)) return ''; const r = simEval(() => setHourIv(pid, h, iv), [pid]); if (r.ok) return '<small class="ok">✔ بدون نقص</small>'; return shortAll(r.A).d > s0 ? '<small class="bad">⚠ يسبب نقص</small>' : '<small class="bad">⚠ عمل متصل طويل</small>'; };
+  const opt = (k, t, on, iv) => `<button type="button" class="sec ${on ? 'cur' : ''}" data-gm="${k}">${t}${iv ? eff(iv) : ''}</button>`;
   m.innerHTML = `<div class="hd">${esc(nameOf(pid))} — ${L(clock(a) + '–' + clock(a + 60))}</div>` +
-    opt('work', '🟫 عمل كامل', is([])) + opt('full', '⬜ راحة كاملة', is([[a, a + 60]])) +
-    opt('first', `◧ راحة أول نصف (${L(clock(a) + '–' + clock(a + 30))})`, is([[a, a + 30]])) + opt('last', `◨ راحة آخر نصف (${L(clock(a + 30) + '–' + clock(a + 60))})`, is([[a + 30, a + 60]])) +
+    opt('work', '🟫 عمل كامل', is([]), []) + opt('full', '⬜ راحة كاملة', is([[a, a + 60]]), [[a, a + 60]]) +
+    opt('first', `◧ راحة أول نصف (${L(clock(a) + '–' + clock(a + 30))})`, is([[a, a + 30]]), [[a, a + 30]]) + opt('last', `◨ راحة آخر نصف (${L(clock(a + 30) + '–' + clock(a + 60))})`, is([[a + 30, a + 60]]), [[a + 30, a + 60]]) +
     opt('swap', '⇄ تبديل مع فرد آخر', false) +
     (hourCover(pid, h) > 0 ? opt('move', '➜ نقل الراحة إلى ساعة أخرى', false) : '') +
     opt('lock', lockedAt(pid, h) ? '🔓 إلغاء التثبيت' : '🔒 تثبيت الخانة', false);
@@ -2743,6 +2886,8 @@ function openGcMenu(btn) {
   ['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, () => { clearTimeout(t); t = null; }));
   document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('#gridTable button.gc')) e.preventDefault(); });
   document.addEventListener('click', e => {
+    const cntEl = e.target.closest && e.target.closest('#gridTable td.gc2[data-cnt]');
+    if (cntEl && $('gcMenu').hidden) { e.stopImmediatePropagation(); return openCntMenu(cntEl); }
     const nmEl = e.target.closest && e.target.closest('#gridTable .nm[data-pid]');
     if (nmEl && $('gcMenu').hidden) {
       e.stopImmediatePropagation(); const pid = parseInt(nmEl.dataset.pid, 10);
@@ -2761,6 +2906,7 @@ function openGcMenu(btn) {
     }
     if (o && o.dataset.gx2) { e.stopImmediatePropagation(); openSupForm($('gridMore')); return; }
     if (o && o.dataset.sw) { e.stopImmediatePropagation(); doSwapForm(); return; }
+    if (o && o.dataset.cw) { e.stopImmediatePropagation(); m.hidden = true; const pid = parseInt(o.dataset.cw, 10), h = parseInt(o.dataset.h, 10); snapshot(); setHourIv(pid, h, []); gridDone(h, [pid], `${nameOf(pid)} رجع للعمل في ${clock(h * 60)}.`); return; }
     if (o && o.dataset.sf) {
       e.stopImmediatePropagation();
       const nm = normName(($('sfName') || {}).value || ''), a = parseInt($('sfA').value, 10), b = parseInt($('sfB').value, 10);
@@ -2804,10 +2950,17 @@ function gridCellClick(pid, h) {
     if (a.h !== h) { renderAll(); return msg('التبديل يكون بين فردين في نفس الساعة؛ أُلغي التبديل.', 'warn'); }
     return doSwap(a, { pid, h });
   }
-  const k = pid + '_' + h, c = hourCover(pid, h);
+  const k = pid + '_' + h, c = hourCover(pid, h), now = Date.now();
   if (k in S.locks) return msg('هذه الخانة مثبّتة 🔒؛ اضغطها مطولاً واختر «إلغاء التثبيت».', 'warn');
+  const lt = lastTap; lastTap = { k, t: now, rest: c > 0 };
+  if (lt && lt.k === k && now - lt.t < 420 && lt.rest && c === 0 && undoStack.length) {
+    redoStack.length = 0; S = JSON.parse(undoStack.pop()); lastTap = null;
+    moveSel = { pid, h }; swapSel = null; save(); renderAll();
+    return msg(`نقل راحة ${nameOf(pid)}: اختر ساعة خضراء. (اضغط نفس الخانة للإلغاء)`, 'warn');
+  }
   setHourRest(pid, h, c < 60);
 }
+var lastTap = null;
 function toggleLockMode() { lockMode = !lockMode; $('gridLock').textContent = '🔒 وضع التثبيت: ' + (lockMode ? 'يعمل (اضغط الخانة لقفلها)' : 'متوقف'); $('gridLock').classList.toggle('on', lockMode); }
 function unlockAll() { if (!S.locks || !Object.keys(S.locks).length) return msg('لا توجد خانات مثبّتة.', 'warn'); snapshot(); S.locks = {}; save(); renderAll(); msg('أُلغي تثبيت كل الخانات.', 'ok'); }
 let covOpen = false;
@@ -2877,21 +3030,27 @@ function renderGrid(A) {
     let sel = sw && !sw.row && sw.pid === p.id && sw.h === ri ? 'sel' : '', cd = sw && !sw.row ? (cand[p.id + '_' + ri] || (sel ? '' : 'swNo')) : '';
     if (moveSel) { if (moveSel.pid === p.id && moveSel.h === ri) { sel = 'sel'; cd = ''; } else cd = cand['mv_' + p.id + '_' + ri] || 'swNo'; }
     const txt = S.gridCmp ? (st === 'r' ? 'ر' : st === 'p' ? (c === 30 ? '½' : c) : 'ع') : (st === 'r' ? 'راحة' : st === 'p' ? c + 'د' : 'عمل');
-    return `<td><button type="button" ${st === 'p' ? `style="background:${cellBg(ri * 60, ri * 60 + 60, hourIv(p.id, ri))}"` : ''} class="gc ${st} ${lk ? 'lk' : ''} ${sel} ${cd}" data-act="gridCell" data-id="${p.id}" data-h="${ri}" aria-label="${esc(p.name)} ${clock(ri * 60)}">${lk ? '🔒' : ''}${txt}</button></td>`;
+    const chg = gFlash && gFlash.pids.includes(p.id) && (gFlash.h === null || gFlash.h === undefined || gFlash.h === ri) ? 'chg' : '';
+    return `<td><button type="button" ${st === 'p' ? `style="background:${cellBg(ri * 60, ri * 60 + 60, hourIv(p.id, ri))}"` : ''} class="gc ${st} ${lk ? 'lk' : ''} ${sel} ${cd} ${chg}" data-act="gridCell" data-id="${p.id}" data-h="${ri}" aria-label="${esc(p.name)} ${clock(ri * 60)}">${lk ? '🔒' : ''}${txt}</button></td>`;
   };
   const nmCls = p => { if (!sw || !sw.row) return ''; return sw.pid === p.id ? 'sel' : (cand['row_' + p.id] || ''); };
-  const cnt = ri => { const hr = A.hours[ri], tot = hr.min + extraCount(ri); return `<td class="gc2 ${tot < hr.req ? 'bad' : ''}" data-cnt="${ri}">${tot}<small>من ${hr.req}</small></td>`; };
+  const subOf = p => (S.swaps || []).some(w => w.t === 'sub' && lc(w.b) === lc(p.name));
+  const mark = p => (p.sup ? '＋ ' : '') + (subOf(p) ? '⇄ ' : '');
+  const nowH = (() => { const n = shiftNow(); return n >= 0 ? Math.floor(n / 60) : -1; })();
+  const lastMark = (S.lastLog || []).length ? '🕘' : '';
+  const pulse = ri => !gFlash ? '' : (gFlash.h === null || gFlash.h === undefined || gFlash.h === ri) ? ((A.hours[ri].min + extraCount(ri) < A.hours[ri].req) ? 'pBad' : 'pOk') : '';
+  const cnt = ri => { const hr = A.hours[ri], tot = hr.min + extraCount(ri); return `<td class="gc2 ${tot < hr.req ? 'bad' : ''} ${pulse(ri)}" data-cnt="${ri}">${tot}<small>من ${hr.req}</small></td>`; };
   let h = '';
   if (!S.gridFlip) {
-    h = '<thead><tr><th></th>' + A.hours.map(hr => `<th>${L(clock(hr.from).slice(0, 2))}</th>`).join('') + '</tr></thead><tbody>';
-    S.people.forEach((p, i) => { h += `<tr><td class="nm ${nmCls(p)}${p.sup ? ' sup' : ''}" data-pid="${p.id}">${p.sup ? '＋ ' : ''}${esc(p.name)}${gStats(p, A)}</td>` + A.hours.map((_, ri) => cell(p, i, ri)).join('') + '</tr>'; });
+    h = '<thead><tr><th></th>' + A.hours.map((hr, ri) => `<th class="${ri === nowH ? 'nowH' : ''}">${L(clock(hr.from).slice(0, 2))}${ri === 7 ? lastMark : ''}</th>`).join('') + '</tr></thead><tbody>';
+    S.people.forEach((p, i) => { h += `<tr><td class="nm ${nmCls(p)}${p.sup ? ' sup' : ''}" data-pid="${p.id}">${mark(p)}${esc(p.name)}${gStats(p, A)}</td>` + A.hours.map((_, ri) => cell(p, i, ri)).join('') + '</tr>'; });
     h += `<tr><td class="nm">${S.gridCmp ? 'العدد' : 'المتواجدون / المطلوب'}</td>` + A.hours.map((_, ri) => cnt(ri)).join('') + '</tr></tbody>';
   } else {
-    h = '<thead><tr><th class="hr"></th>' + S.people.map(p => `<th class="nm ${nmCls(p)}${p.sup ? ' sup' : ''}" data-pid="${p.id}">${p.sup ? '＋ ' : ''}${esc(p.name)}${gStats(p, A)}</th>`).join('') + '<th class="cn">العدد</th></tr></thead><tbody>';
-    A.hours.forEach((hr, ri) => { h += `<tr><th class="hr">${L(clock(hr.from))}</th>` + S.people.map((p, i) => cell(p, i, ri)).join('') + cnt(ri) + '</tr>'; });
+    h = '<thead><tr><th class="hr"></th>' + S.people.map(p => `<th class="nm ${nmCls(p)}${p.sup ? ' sup' : ''}" data-pid="${p.id}">${mark(p)}${esc(p.name)}${gStats(p, A)}</th>`).join('') + '<th class="cn">العدد</th></tr></thead><tbody>';
+    A.hours.forEach((hr, ri) => { h += `<tr><th class="hr ${ri === nowH ? 'nowH' : ''}">${L(clock(hr.from))}${ri === 7 ? lastMark : ''}</th>` + S.people.map((p, i) => cell(p, i, ri)).join('') + cnt(ri) + '</tr>'; });
     h += '</tbody>';
   }
-  el.innerHTML = h;
+  el.innerHTML = h; renderDraft();
 }
 function gridClear() { snapshot(); S.breaks = []; save(); renderAll(); msg('بدأت من جدول فارغ؛ اضغط على الخانات لتحديد الراحة.', 'ok'); }
 
@@ -3086,10 +3245,15 @@ function armConfirm(btn, fn) {
     clearTimeout(btn._t); btn.classList.remove('armed'); btn.textContent = btn.dataset.t; fn();
   });
 }
+$('gridUndo').addEventListener('click', () => { buzz(); undo(); });
+$('gDraftBtn').addEventListener('click', () => { if (draftOn) draftDone(); else draftStart(); });
+$('gAutoBtn').addEventListener('click', () => { S.autoFix = !S.autoFix; save(); renderDraft(); msg(S.autoFix ? '🔧 الإصلاح التلقائي يعمل: لو سبب تعديلك نقص، ينقل النظام راحة فرد ثاني بنفسه ويقولك.' : 'الإصلاح التلقائي متوقف.', 'ok'); });
+$('gDraft').addEventListener('click', e => { if (e.target.closest('#gDraftOk')) draftDone(); else if (e.target.closest('#gDraftCancel')) draftCancel(); });
 $('gridCmp').addEventListener('click', () => { S.gridCmp = !S.gridCmp; save(); renderAll(); });
 $('gridFlip').addEventListener('click', () => { S.gridFlip = !S.gridFlip; save(); renderAll(); });
 $('gridFix').addEventListener('click', suggestFix);
 $('supAdd').addEventListener('click', e => { e.stopPropagation(); openSupForm($('supAdd')); });
+$('lastLog').addEventListener('click', e => { if (!e.target.closest('#lastLogClr')) return; snapshot(); S.lastLog = []; save(); renderLastLog(); msg('تم تصفير سجل راحة آخر ساعة.', 'ok'); });
 $('swAdd').addEventListener('click', e => { e.stopPropagation(); if (!S.people.length) return msg('أضف الأسماء أولاً.', 'warn'); setTimeout(() => openSwForm($('swAdd')), 0); });
 $('swNotes').addEventListener('click', e => { const b = e.target.closest('[data-swdel]'); if (!b) return; snapshot(); S.swaps.splice(parseInt(b.dataset.swdel, 10), 1); save(); renderSwNotes(); msg('حُذفت الملاحظة (الجدول لم يتغير؛ للتراجع عن التبديل نفسه استخدم «تراجع»).', 'ok'); });
 function setGridFull(on) {
