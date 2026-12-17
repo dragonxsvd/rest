@@ -361,10 +361,28 @@ button.gc.chg{animation:chgk .7s ease-out 1}
 table.main input.ne{width:0;min-width:100%;border:0;background:transparent;color:inherit;font:inherit;font-weight:inherit;text-align:center;min-height:30px;height:100%;padding:0 2px;border-radius:0;cursor:text}
 table.main td.part input.ne{min-height:22px;color:#2e2819}
 
-table.pt td{height:50px;min-width:110px}
+table.pt td{height:50px;min-width:96px}
 table.pt td.fill{background:var(--on);color:#fff;border-color:var(--on)}
 table.pt td.empty{background:var(--away1);color:var(--muted2);border-color:var(--line3)}
 table.pt td.warn{background:#f3d27a;color:#4a3300;border-color:#d8b24a}
+table.pt td.gap{background:#fbe9e7;color:#b42318;border-color:#e8b4ad;font-weight:700}
+table.pt td{padding:0}
+table.pt button.pcell{width:100%;min-height:50px;border:0;background:transparent;color:inherit;font:inherit;font-weight:inherit;padding:2px 4px;line-height:1.3;border-radius:0;margin:0;cursor:pointer;touch-action:manipulation}
+table.pt td small{display:block;font-size:.66rem;font-weight:600;opacity:.9}
+table.pt .pn{display:block;line-height:1.35}
+#gcMenu{max-height:calc(100vh - 16px);overflow:auto;-webkit-overflow-scrolling:touch}
+#postRest{margin:8px 0}#postRest:empty{display:none}
+#postRest .phd{font-size:.82rem;font-weight:700;color:var(--muted);margin-bottom:6px}
+#postRest .prow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px;font-size:.85rem}
+#postRest .prow b{width:100%}
+#postRest .prc{min-height:38px;margin:0;padding:4px 10px;font-size:.82rem;border-radius:10px;line-height:1.3}
+#postRest .prc small{display:block;font-size:.7rem;color:#4b5a35;font-weight:700}
+#postRest .prc.on{border:2px solid #6f7d5a}
+#gcMenu .pmMain{border-top:1px solid var(--line);margin-top:4px;padding-top:6px;display:flex;flex-direction:column;gap:6px}
+#gcMenu .pmBtns span{flex:1;font-weight:700}#gcMenu .pmBtns button{min-height:38px;padding:0 12px;margin:0}
+table.pt th.time small.psys{display:block;font-size:.62rem;font-weight:600;color:var(--muted)}
+.pcfg{border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px;background:var(--card)}
+.pcfg .r{margin-bottom:6px}
 table.pt input{width:0;min-width:100%;border:0;background:transparent;text-align:center;font:inherit;font-weight:inherit;color:inherit;min-height:42px;padding:0 2px;border-radius:0}
 table.pt input::placeholder{color:var(--muted2)}
 table.pt th.time{min-width:130px}
@@ -440,6 +458,31 @@ table.main td.sup.off{color:#6f7d5a}
 .advSum{font-size:.8rem;color:var(--warn);background:var(--warn-bg);border:1px solid #ecd28a;border-radius:10px;padding:6px 10px;margin-bottom:8px}
 .advSum:empty{display:none}
 body:not(.simple) .advSum{display:none}
+
+.tp{display:none}.tp.on{display:block}
+.tp>.card:first-child{margin-top:0}
+.tpT .stats{display:flex;overflow-x:auto;gap:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tpT .stats::-webkit-scrollbar{display:none}
+.tpT .stat{flex:0 0 auto;padding:5px 10px;font-size:.82rem}
+.tpT .statsCard{padding:8px}
+#expBar.tabbed{gap:2px;padding-top:4px}
+#expBar.tabbed>button:not(.tabB){display:none!important}
+#expBar .tabB{flex:1 1 0;min-width:0;min-height:52px;padding:2px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:transparent;border:0;border-radius:10px;color:var(--muted);box-shadow:none;font-size:.72rem;font-weight:700}
+#expBar .tabB .ti{font-size:1.25rem;line-height:1.1;filter:grayscale(1);opacity:.7}
+#expBar .tabB.on{background:var(--brand-soft);color:var(--brand)}
+#expBar .tabB.on .ti{filter:none;opacity:1}
+#expBar .tabB .tb{position:absolute;top:2px;left:calc(50% - 22px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--bad);color:#fff;font-size:.65rem;line-height:17px;text-align:center}
+#fab{position:absolute;bottom:calc(100% + 8px);left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
+#fab>*{pointer-events:auto}
+#fab button{flex:none!important;min-height:46px;border-radius:23px;box-shadow:0 4px 14px rgba(0,0,0,.18);position:relative}
+#fab #qUndo{order:2;width:46px;min-width:46px;padding:0;font-size:1.15rem;background:var(--bg);display:flex!important}
+#fab #qUndo .lb{display:none}
+#fab .ctx{padding:0 18px;display:flex!important;flex-direction:row!important;gap:6px;align-items:center;font-weight:800;background:var(--brand);color:#fff;border:0}
+#fab .ctx .ico{font-size:1.1rem}#fab .ctx.danger{background:var(--bad)}
+#fab .ctx .gbad{top:-6px;left:-4px}
+#fab .ctx[hidden]{display:none!important}
+main{padding-bottom:150px!important}
+@media print{.tp{display:block!important}#fab{display:none!important}}
 </style>
 
 <script>(function(){var u=navigator.userAgent||"";if(/iP(hone|ad|od)/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))document.documentElement.classList.add("ios");})();document.documentElement.setAttribute("dir","rtl");document.documentElement.setAttribute("lang","ar");</script>
@@ -449,7 +492,7 @@ body:not(.simple) .advSum{display:none}
   <p>مناوبة 8 ساعات — توزيع تلقائي للراحة مع الحفاظ على الحد الأدنى للتغطية</p>
 </header>
 <div id="qMenu" class="noprint" hidden><button type="button" data-a="rev">عكس الجدول (قلب الترتيب)</button><button type="button" data-a="copy">نسخ نص الجدول للواتساب</button><button type="button" data-a="clear" id="qClear" class="dng">مسح كل البيانات</button></div>
-<div id="qNav" class="noprint" hidden><button type="button" data-n="mainTable">جدول منصات الطوارئ</button><button type="button" data-n="postTable">المنصات الأخرى</button><button type="button" data-n="gridCard">الجدول اليدوي (ترتيب الساعات)</button><button type="button" data-n="top">أعلى الصفحة</button><button type="button" data-n="bottom">أسفل الصفحة</button></div>
+<div id="qNav" class="noprint" hidden><button type="button" data-n="mainTable"><span class="mnName">جدول التوزيع</span></button><button type="button" data-n="postTable">المنصات الأخرى</button><button type="button" data-n="gridCard">الجدول اليدوي (ترتيب الساعات)</button><button type="button" data-n="top">أعلى الصفحة</button><button type="button" data-n="bottom">أسفل الصفحة</button></div>
 <div id="expBar" class="noprint"><button type="button" class="sec ic" id="qUndo" title="تراجع — اضغط مطولاً للإعادة" aria-label="تراجع، واضغط مطولاً للإعادة"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span><span class="lb">تراجع</span><span class="rdot" aria-hidden="true">↻</span></button><button type="button" class="sec ic" id="qGen" title="إنشاء الجدول" aria-label="إنشاء الجدول"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12A9 9 0 0 1 18.5 5.8L21 8"/><path d="M21 3v5h-5"/><path d="M3 21v-5h5"/></svg></span><span class="lb">إنشاء</span></button><button type="button" class="sec ic" id="qAdd" title="إضافة اسم" aria-label="إضافة اسم"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2"/><path d="M19 14v6M16 17h6"/></svg></span><span class="lb">إضافة</span></button><button type="button" class="sec ic" id="qView" title="معاينة" aria-label="معاينة"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="lb">معاينة</span></button><button type="button" class="sec ic" id="qShareBar" title="مشاركة" aria-label="مشاركة" hidden><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span><span class="lb">مشاركة</span></button><button type="button" class="sec ic" id="qGo" title="انتقال سريع" aria-label="انتقال سريع"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/><path d="m16 15 3 3 3-3" transform="translate(-2 0)"/></svg></span><span class="lb">انتقال</span></button><button type="button" class="sec ic" id="qMore" aria-label="المزيد"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/></svg></span><span class="lb">المزيد</span></button></div>
 <div id="gcMenu" class="noprint" hidden></div>
 <div id="covBar" class="noprint" aria-label="عدد المتواجدين لكل ساعة"></div>
@@ -551,7 +594,7 @@ body:not(.simple) .advSum{display:none}
   <section class="card"><div class="stats" id="stats"></div></section>
 
   <section class="card">
-    <h2>جدول منصات الطوارئ</h2>
+    <h2><span class="mnName">جدول التوزيع</span></h2>
     <button type="button" class="sec small fitBtn noprint" data-fit="mainTable">⤢ ملاءمة الجدول للشاشة</button>
     <div class="wrap"><table class="main" id="mainTable"></table></div>
     <div id="swNotes"></div>
@@ -574,10 +617,11 @@ body:not(.simple) .advSum{display:none}
     </div>
     <button type="button" class="sec small fitBtn noprint" data-fit="postTable" style="margin-bottom:8px">⤢ ملاءمة الجدول للشاشة</button>
     <div class="wrap"><table class="main pt" id="postTable"></table></div>
-    <p class="note noprint">اضغط على أي خانة واكتب اسم الموظف يدوياً. اضغط على اسم المسمى (العمود الأيمن) لتعديله. إذا كتبت اسم فرد وهو في راحة خلال ذلك الوقت، تتلوّن الخانة بالبرتقالي للتنبيه.</p>
+    <p class="note noprint">كل منصة لها نظامها: ساعتين/ساعتين (الافتراضي)، ساعتين/ساعة، ساعة/ساعة، 8 ساعات، أو يدوي. اختر النظام واكتب أفراد المنصة من «⚙ إعداد المنصات»، والجدول يتعبّى تلقائياً. اضغط على أي خانة لتعديلها يدوياً، أو لنقل الفرد إلى <span class="mnName">جدول التوزيع</span>، أو لتغطية خانته.</p>
     <div class="pwarn" id="postWarn"></div>
+    <div id="postRest" class="noprint"></div>
     <details class="more noprint">
-      <summary>إضافة وحذف المسميات والتواقيت</summary>
+      <summary>⚙ إعداد المنصات وأنظمتها</summary>
       <div id="postEdit"></div>
     </details>
   </section>
@@ -613,6 +657,8 @@ body:not(.simple) .advSum{display:none}
   <section class="card noprint">
     <h2>التصدير والحفظ</h2>
     <div class="tBox">
+      <label for="mainNameIn">اسم جدول الأفراد</label>
+      <input id="mainNameIn" type="text" maxlength="40" autocomplete="off" style="margin-bottom:10px">
       <label for="titleIn">عنوان الجدول</label>
       <input id="titleIn" type="text" maxlength="70" autocomplete="off">
       <div class="tParts" role="group" aria-label="أجزاء تُضاف تلقائياً">
@@ -634,7 +680,7 @@ body:not(.simple) .advSum{display:none}
       <button id="exPngFull">صورة PNG كاملة (مع الإحصائيات)</button>
       <button id="exPrint" class="sec">طباعة</button>
     </div>
-    <p class="note" id="exNote" data-art="اختر «مشاركة الجدولين» (جدول منصات الطوارئ + المنصات الأخرى) أو «مع الإحصائيات»، ثم اضغط مطولاً على الصورة واختر «مشاركة» أو «حفظ».">«الجدولين» = جدول منصات الطوارئ + المنصات الأخرى.</p>
+    <p class="note" id="exNote" data-art="اختر «مشاركة الجدولين» ({MN} + المنصات الأخرى) أو «مع الإحصائيات»، ثم اضغط مطولاً على الصورة واختر «مشاركة» أو «حفظ».">«الجدولين» = <span class="mnName">جدول التوزيع</span> + المنصات الأخرى.</p>
     <p class="note">يتم حفظ الإعدادات والأسماء والجدول تلقائياً في المتصفح (LocalStorage) على هذا الجهاز فقط، ولا تتم مزامنتها مع أجهزة أخرى. عند فتح الصفحة مجدداً يُستعاد آخر جدول محفوظ.</p>
   </section>
 </main>
@@ -1215,6 +1261,22 @@ function initPosts(s) {
   s.slots = []; s.nextSlotId = 1;
   for (let i = 0; i < 4; i++) s.slots.push({ id: s.nextSlotId++, s: i * 120, e: (i + 1) * 120, cells: {} });
   s.assignManual = false;
+  s.posts.forEach(po => { po.sys = 'w2r2'; po.ppl = []; po.ov = {}; po.sup = true; });
+  const cen = s.posts.find(po => /\u0627\u0644\u0645\u0631\u0627\u0643\u0632/.test(po.name)); if (cen) { cen.sys = 'full'; cen.sup = false; }
+  s.postsV2 = true; s.postsSup = true;
+}
+const PSYS = { w2r2: 'ساعتين عمل / ساعتين راحة', w4r4: '4 ساعات عمل / 4 ساعات راحة', w2r1: 'ساعتين عمل / ساعة راحة (3 ساعات راحة)', w1r1: 'ساعة عمل / ساعة راحة', full: '8 ساعات (يطلع استراحة متى ما يبي)', manual: 'يدوي' };
+const PSYS_TAG = { w2r2: '2/2', w4r4: '4/4', w2r1: '2/1', w1r1: '1/1', full: '8 ساعات', manual: 'يدوي' };
+const PSYS_HINT = { w2r2: 'فردين: الأول يبدأ، والثاني يستلم بعد ساعتين، ويتبادلون كل ساعتين.', w4r4: 'فردين: الأول أول 4 ساعات، والثاني آخر 4 ساعات.', w2r1: '3 أفراد: كل واحد ساعتين عمل وساعة راحة (3 ساعات راحة)، ويكون فيه فردين على المنصة أغلب الوقت.', w1r1: 'فردين يتبادلون كل ساعة.', full: 'الفرد على المنصة 8 ساعات، ويطلع استراحة وقت ما يبي.', manual: 'اكتب الأسماء بنفسك: اضغط على أي خانة في الجدول.' };
+function migPosts(o) {
+  if (o.postsV2 && !o.postsSup) { (o.posts || []).forEach(po => { if (po.sup === undefined) po.sup = !/\u0627\u0644\u0645\u0631\u0627\u0643\u0632/.test(po.name) && po.sys !== 'full'; }); o.postsSup = true; }
+  if (o.postsV2) return;
+  (o.posts || []).forEach(po => {
+    const ov = {}; let any = false;
+    (o.slots || []).forEach(sl => { const v = (sl.cells || {})[po.id]; if (!v) return; for (let h = 0; h < 8; h++) if (h * 60 >= sl.s && (h + 1) * 60 <= sl.e) { ov[h] = v; any = true; } });
+    po.sys = any ? 'manual' : 'w2r2'; po.ppl = []; po.ov = ov; po.sup = !/\u0627\u0644\u0645\u0631\u0627\u0643\u0632/.test(po.name);
+  });
+  o.postsV2 = true; o.postsSup = true;
 }
 function freshState(withNames) {
   const s = { settings: { shift: 'evening', startTime: '14:00', durationH: 8, minOn: 5, restLen: 20, target: 'auto', maxWork: 120, system: 'w2r1', autoRegen: true },
@@ -1233,7 +1295,8 @@ function load() {
         o.settings.startTime = SHIFTS[o.settings.shift].start; o.settings.durationH = 8; o.settings.restLen = 20;
         if (!o.settings.system) o.settings.system = 'auto'; if (o.settings.autoRegen === undefined) o.settings.autoRegen = true;
         if (!Array.isArray(o.posts) || !Array.isArray(o.slots)) initPosts(o);
-        if (Array.isArray(o.posts) && o.posts.length === 2 && o.posts[0].name === 'المخابرة' && o.posts[1].name === 'منصة المراكز' && (o.slots || []).every(sl => !Object.keys(sl.cells || {}).length)) initPosts(o);
+        migPosts(o);
+        if (Array.isArray(o.posts) && o.posts.length === 2 && o.posts[0].name === '\u0627\u0644\u0645\u062e\u0627\u0628\u0631\u0629' && o.posts[1].name === '\u0645\u0646\u0635\u0629 \u0627\u0644\u0645\u0631\u0627\u0643\u0632' && (o.slots || []).every(sl => !Object.keys(sl.cells || {}).length)) initPosts(o);
         if (!o.extras || Array.isArray(o.extras)) o.extras = {};
         if (!o.locks || typeof o.locks !== 'object') o.locks = {};
         if (!Array.isArray(o.exclude)) o.exclude = [];
@@ -1439,7 +1502,7 @@ function renamePerson(id, val) {
   if (S.people.some(x => x.id !== id && x.name.toLowerCase() === n.toLowerCase())) { renderNames(); return msg('هذا الاسم موجود مسبقاً.', 'bad'); }
   if (n === p.name) return;
   snapshot(); const old = p.name; p.name = n;
-  S.slots.forEach(sl => { Object.keys(sl.cells).forEach(k => { if (sl.cells[k] === old) sl.cells[k] = n; }); });
+  S.slots.forEach(sl => { Object.keys(sl.cells).forEach(k => { if (sl.cells[k] === old) sl.cells[k] = n; }); }); renameInPosts(old, n);
   save(); renderAll(); msg('تم تعديل الاسم.', 'ok');
 }
 function setExtra(id, val) {
@@ -2004,7 +2067,7 @@ function rotateNext() {
   save(); renderAll();
   msg(('تم تدوير الأسماء: من ارتاح أولاً صار آخراً، وأُنشئ جدول الغد.' + (hadLocks ? ' أُلغي تثبيت خانات اليوم 🔒.' : '') + (fair.length ? ' راحة آخر ساعة بكرة بالدور: ' + fair.join('، ') + '.' : '') + ' ' + r.notes.join(' ')).trim(), r.level === 'ok' ? 'ok' : r.level);
 }
-function clearAssign() { snapshot(); S.slots.forEach(sl => { sl.cells = {}; }); save(); renderAll(); msg('تم مسح الأسماء من المنصات الأخرى.', 'ok'); }
+function clearAssign() { snapshot(); S.slots.forEach(sl => { sl.cells = {}; }); S.posts.forEach(po => { po.ppl = []; po.ov = {}; }); save(); renderAll(); msg('تم مسح الأسماء من المنصات الأخرى.', 'ok'); }
 function setAssign(slotId, postId, val) {
   const sl = S.slots.find(x => x.id === slotId); if (!sl) return;
   const v = normName(val);
@@ -2037,11 +2100,72 @@ function resetSlots() {
   snapshot(); S.slots = []; for (let i = 0; i < 4; i++) S.slots.push({ id: S.nextSlotId++, s: i * 120, e: (i + 1) * 120, cells: {} });
   save(); renderAll(); msg('أُعيدت التواقيت إلى 4 فترات (كل ساعتين).', 'ok');
 }
+function setPostSys(id, v) { const po = S.posts.find(x => x.id === id); if (!po || !PSYS[v]) return; snapshot(); const prev = po.sys || 'manual'; if (v === 'manual' && prev !== 'manual') { const ov = {}; for (let h = 0; h < 8; h++) { const n = postNames(po, h); if (n.length) ov[h] = n.join('، '); } po.ov = ov; } else if (v !== 'manual') po.ov = {}; po.sys = v; save(); renderAll(); msg('نظام ' + po.name + ': ' + PSYS[v] + '.', 'ok'); }
+function setPostPpl(id, v) { const po = S.posts.find(x => x.id === id); if (!po) return; const l = String(v).split(/[,،\n]+/).map(normName).filter(Boolean); if (JSON.stringify(l) === JSON.stringify(po.ppl || [])) return; snapshot(); po.ppl = l; save(); renderAll(); }
+function renameInPosts(o, n) { S.posts.forEach(po => { po.ppl = (po.ppl || []).map(x => lc(x) === lc(o) ? n : x); Object.keys(po.ov || {}).forEach(h => { po.ov[h] = String(po.ov[h]).split(/[,،]+/).map(normName).map(x => lc(x) === lc(o) ? n : x).join('، '); }); }); }
+// send a post person to the emergency platforms for hours [a,b)
+function supCheck(name, a, b) {
+  const ex = personByName(name);
+  if (ex && !ex.sup) return `${ex.name} موجود أصلاً في ${esc(MN())}.`;
+  const mine = S.posts.filter(po => (po.ppl || []).some(x => lc(x) === lc(name)) || Object.values(po.ov || {}).some(v => String(v).split(/[,،]+/).map(normName).some(x => lc(x) === lc(name))));
+  const no = mine.find(po => po.sup === false); if (no) return `أفراد «${no.name}» ما يساندون في ${esc(MN())}.`;
+  let A = a, B = b;
+  if (ex) { const w = winH(ex); if (b < w[0] || a > w[1]) return `${name} مساند أصلاً ${clock(w[0] * 60)}–${clock(w[1] * 60)}، وما ينفع فترة ثانية منفصلة؛ ألغِ الأولى أو اختر وقت ملاصق لها.`; A = Math.min(a, w[0]); B = Math.max(b, w[1]); }
+  for (let h = A; h < B; h++) { const at = mine.find(po => postNames(po, h).some(x => lc(x) === lc(name))); if (at) return `${name} على «${at.name}» في ${clock(h * 60)}؛ المساندة تكون في وقت راحته بس.`; }
+  return '';
+}
+function postToMain(name, a, b, sub, noSnap) {
+  const ex = personByName(name), err = supCheck(name, a, b);
+  if (err) return msg(err, 'warn');
+  if (!noSnap) snapshot();
+  if (ex) { const w = winH(ex); ex.wm = 'custom'; ex.a = Math.min(w[0], a); ex.b = Math.max(w[1], b); }
+  else { const np = newPerson(S.nextId++, name); Object.assign(np, { wm: 'custom', a, b, sup: true }); S.people.push(np); }
+  afterStructureChange(`${name} مساند في ${esc(MN())} ${clock(a * 60)}–${clock(b * 60)}.`, true);
+}
+function openPostMenu(btn) {
+  const po = S.posts.find(x => x.id === parseInt(btn.dataset.post, 10)); if (!po) return;
+  const a = parseInt(btn.dataset.h0, 10), b = parseInt(btn.dataset.h1, 10), c = postHour(po, a), m = $('gcMenu');
+  const hopt = (from, sel) => Array.from({ length: 9 }, (_, k) => k).filter(k => from ? k < 8 : k > 0).map(k => `<option value="${k}" ${k === sel ? 'selected' : ''}>${clock(k * 60)}</option>`).join('');
+  const all = [...new Set((po.ppl || []).concat(S.posts.flatMap(o => o.ppl || [])).concat(S.people.map(p => p.name)))];
+  const cover = (po.ppl || []).filter(n => !c.names.some(x => lc(x) === lc(n)) && !c.away.some(x => lc(x) === lc(n)) && [...Array(b - a).keys()].every(k => !busyMain(n, a + k)));
+  m.innerHTML = `<div class="hd">${esc(po.name)} — ${L(clock(a * 60) + '–' + clock(b * 60))}</div><div class="sf">
+    <input id="pmIn" type="text" list="pmList" value="${esc(c.names.join('، '))}" placeholder="اسم أو أكثر، افصل بفاصلة" autocomplete="off"><datalist id="pmList">${all.map(n => `<option value="${esc(n)}">`).join('')}</datalist>
+    <div class="r"><span>من</span><select id="pmA">${hopt(true, a)}</select><span>إلى</span><select id="pmB">${hopt(false, b)}</select></div>
+    <button type="button" data-pm="save">حفظ</button>
+    ${c.ov && po.sys !== 'manual' ? '<button type="button" class="sec" data-pm="auto">↺ رجّعها حسب النظام</button>' : ''}
+    ${c.gap && cover.length ? cover.map(n => `<button type="button" class="sec" data-pm="cover" data-n="${esc(n)}">🔁 بديل: ${esc(n)}</button>`).join('') : ''}
+    ${(() => { const off = po.sup === false ? [] : (po.ppl || []).filter(n => !c.names.some(x => lc(x) === lc(n)) && !(personByName(n) && !personByName(n).sup) && [...Array(b - a).keys()].every(k => !postNames(po, a + k).some(x => lc(x) === lc(n)))); return off.length ? `<div class="pmMain"><b>☕ في راحة الحين ← 🚨 مساند في ${esc(MN())}</b>
+      <div class="r"><span>يبدأ</span><select id="pmS">${hopt(true, a)}</select></div>
+      ${off.map(n => `<div class="r pmBtns"><span>${esc(n)}</span><button type="button" class="sec" data-pm="main" data-d="1" data-n="${esc(n)}">ساعة</button><button type="button" class="sec" data-pm="main" data-d="2" data-n="${esc(n)}">ساعتين</button></div>`).join('')}
+    </div>` : ''; })()}
+  </div>`;
+  m.dataset.kind = 'post'; m.dataset.post = po.id; m.hidden = false;
+  const r = btn.getBoundingClientRect(), mw = m.offsetWidth, mh = Math.min(m.offsetHeight, innerHeight - 16);
+  m.style.left = Math.max(8, Math.min(innerWidth - mw - 8, r.left + r.width / 2 - mw / 2)) + 'px';
+  m.style.top = Math.max(8, Math.min(innerHeight - mh - 8, r.bottom + mh + 8 < innerHeight ? r.bottom + 6 : r.top - mh - 6)) + 'px';
+}
+function postMenuAct(o) {
+  const m = $('gcMenu'), po = S.posts.find(x => x.id === parseInt(m.dataset.post, 10)); if (!po) return;
+  const a = parseInt($('pmA').value, 10), b = parseInt($('pmB').value, 10), k = o.dataset.pm;
+  if (!(b > a)) return msg('وقت النهاية لازم يكون بعد البداية.', 'warn');
+  m.hidden = true;
+  if (k === 'main') {
+    const st = parseInt($('pmS').value, 10), d = parseInt(o.dataset.d, 10), en = Math.min(8, st + d), nm = o.dataset.n;
+    return postToMain(nm, st, en);
+  }
+  snapshot(); po.ov = po.ov || {};
+  for (let h = a; h < b; h++) {
+    if (k === 'auto') delete po.ov[h];
+    else if (k === 'cover') { const keep = postNames(po, h).filter(n => !busyMain(n, h)); po.ov[h] = keep.concat([o.dataset.n]).join('، '); }
+    else po.ov[h] = normName($('pmIn').value);
+  }
+  save(); renderAll(); msg(k === 'cover' ? `${o.dataset.n} يغطي ${po.name} ${clock(a * 60)}–${clock(b * 60)}.` : k === 'auto' ? 'رجعت الخانات حسب النظام.' : 'تم الحفظ.', 'ok');
+}
 function addPost() {
   const n = normName($('newPost').value);
   if (!n) return msg('اكتب اسم المسمى.', 'warn');
   if (S.posts.some(p => lc(p.name) === lc(n))) return msg('هذا المسمى موجود مسبقاً.', 'bad');
-  snapshot(); S.posts.push({ id: S.nextPostId++, name: n });
+  snapshot(); S.posts.push({ id: S.nextPostId++, name: n, sys: 'w2r2', ppl: [], ov: {}, sup: !!($('newPostSup') && $('newPostSup').checked) });
   save(); renderAll(); msg('أُضيف المسمى.', 'ok');
 }
 function renamePost(id, val) {
@@ -2059,7 +2183,91 @@ function delPost(id) {
   save(); renderAll();
 }
 
+const PSYS_RULE = { w4r4: (h, i) => ((h + (i % 2) * 4) % 8) < 4, w2r2: (h, i) => ((h + (i % 2) * 2) % 4) < 2, w1r1: (h, i) => ((h + i) % 2) === 0, w2r1: (h, i) => ((h + (3 - i % 3) % 3) % 3) !== 0, full: () => true, manual: () => false };
+function postAuto(po, h) { const f = PSYS_RULE[po.sys || 'manual'] || PSYS_RULE.manual; return (po.ppl || []).filter((_, i) => f(h, i)); }
+function postNames(po, h) { const ov = po.ov || {}; if (h in ov) return String(ov[h] || '').split(/[,،]+/).map(normName).filter(Boolean); return postAuto(po, h); }
+// is this name busy in the emergency-platforms table at hour h?
+function busyMain(name, h) {
+  const p = personByName(name);
+  if (p && presentAt(p, h)) return hourCover(p.id, h) >= 60 ? 'rest' : 'main';
+  if (Object.keys(S.extras || {}).some(k => +k.split('_')[0] === h && lc(S.extras[k]) === lc(name))) return 'main';
+  return '';
+}
+function postHour(po, h) {
+  const names = postNames(po, h), ov = h in (po.ov || {}), away = [];
+  const flags = names.map(n => { const b = busyMain(n, h); const dup = S.posts.some(o => o.id !== po.id && postNames(o, h).some(x => lc(x) === lc(n))); return b === 'rest' ? 'rest' : (dup ? 'dup' : ''); });
+  const gap = !names.length && (po.sys || 'manual') !== 'manual', bad = flags.some(Boolean) || gap;
+  return { names, away, ov, flags, bad, gap, key: names.join('،') + '|' + flags.join(',') + '|' + gap };
+}
+function postBlocks(po) {
+  const out = [];
+  for (let h = 0; h < 8; h++) { const c = postHour(po, h), l = out[out.length - 1]; if (l && l.c.key === c.key) { l.h1 = h + 1; if (c.ov) l.c = Object.assign({}, l.c, { ov: true }); } else out.push({ h0: h, h1: h + 1, c }); }
+  return out;
+}
+function postRest(po) {
+  if (po.sys === 'manual' || po.sys === 'full') return [];
+  if (po.sup === false) return [];
+  return (po.ppl || []).map(n => {
+    const segs = []; let a = null;
+    for (let h = 0; h <= 8; h++) { const off = h < 8 && !postNames(po, h).some(x => lc(x) === lc(n)); if (off && a === null) a = h; if (!off && a !== null) { segs.push([a, h]); a = null; } }
+    return { n, segs };
+  }).filter(x => x.segs.length);
+}
+const supAt = (n, h) => { const p = personByName(n); return !!(p && p.sup && presentAt(p, h)); };
+function renderPostRest() {
+  const el = $('postRest'); if (!el) return;
+  const rows = S.posts.map(po => { const r = postRest(po); if (!r.length) return ''; return `<div class="prow"><b>${esc(po.name)}</b>` + r.map(x => x.segs.map(([a, b]) => { const sh = [...Array(b - a).keys()].filter(k => supAt(x.n, a + k)).map(k => a + k); return `<button type="button" class="sec prc ${sh.length ? 'on' : ''}" data-act="prest" data-post="${po.id}" data-n="${esc(x.n)}" data-a="${a}" data-b="${b}">☕ ${esc(x.n)} <span class="ltr">${clock(a * 60)}–${clock(b * 60)}</span>${sh.length ? `<small>🚨 مساند ${sh.map(k => clock(k * 60).slice(0, 2)).join('، ')}</small>` : ''}</button>`; }).join('')).join('') + '</div>'; }).filter(Boolean);
+  el.innerHTML = rows.length ? '<div class="phd">☕ راحة أفراد المنصات — اضغط على أي راحة لإضافته مساند في ' + esc(MN()) + '</div>' + rows.join('') : '';
+}
+function openRestMenu(btn) {
+  const n = btn.dataset.n, a = parseInt(btn.dataset.a, 10), b = parseInt(btn.dataset.b, 10), m = $('gcMenu'), ex = personByName(n);
+  let h = `<div class="hd">☕ ${esc(n)} في راحة ${L(clock(a * 60) + '–' + clock(b * 60))}</div>`;
+  if (ex && !ex.sup) h += `<div class="rw"><span>${esc(n)} من أفراد ${esc(MN())} أصلاً.</span></div>`;
+  else {
+    const opt = (s0, e0) => { const on = [...Array(e0 - s0).keys()].every(k => supAt(n, s0 + k)); if (!on && supCheck(n, s0, e0)) return ''; return `<button type="button" class="sec ${on ? 'cur' : ''}" data-pr="add" data-n="${esc(n)}" data-a="${s0}" data-b="${e0}">🚨 مساند ${e0 - s0 === 1 ? 'ساعة' : 'ساعتين'} (${L(clock(s0 * 60) + '–' + clock(e0 * 60))})${on ? ' ✓' : ''}</button>`; };
+    for (let k = a; k < b; k++) h += opt(k, k + 1);
+    for (let k = a; k + 2 <= b; k += 2) h += opt(k, k + 2);
+    if (!/data-pr="add"/.test(h)) { const why = supCheck(n, a, a + 1); if (why) h += `<div class="rw"><span>${esc(why)}</span></div>`; }
+    if ([...Array(b - a).keys()].some(k => supAt(n, a + k))) h += `<button type="button" class="danger" data-pr="del" data-n="${esc(n)}" data-a="${a}" data-b="${b}">إلغاء المساندة في هذي الراحة</button>`;
+  }
+  m.innerHTML = h; m.dataset.kind = 'prest'; m.hidden = false;
+  const r = btn.getBoundingClientRect(), mw = m.offsetWidth, mh = Math.min(m.offsetHeight, innerHeight - 16);
+  m.style.left = Math.max(8, Math.min(innerWidth - mw - 8, r.left + r.width / 2 - mw / 2)) + 'px';
+  m.style.top = Math.max(8, Math.min(innerHeight - mh - 8, r.bottom + mh + 8 < innerHeight ? r.bottom + 6 : r.top - mh - 6)) + 'px';
+}
+function restMenuAct(o) {
+  $('gcMenu').hidden = true;
+  const n = o.dataset.n, a = parseInt(o.dataset.a, 10), b = parseInt(o.dataset.b, 10);
+  if (o.dataset.pr === 'add') return postToMain(n, a, b);
+  const p = personByName(n); if (!p || !p.sup) return;
+  snapshot(); const w = winH(p);
+  if (w[0] >= a && w[1] <= b) { S.people = S.people.filter(x => x.id !== p.id); S.breaks = S.breaks.filter(x => x.person !== p.id); }
+  else if (w[0] < a && w[1] > b) { p.b = a; }
+  else if (w[0] >= a) p.a = b; else p.b = a;
+  afterStructureChange(`أُلغيت مساندة ${n} في ${clock(a * 60)}–${clock(b * 60)}.`, true);
+}
 function postsGrid(editable) {
+  if (!S.posts.length) return { html: '', warn: 0 };
+  let warn = 0;
+  const blocks = S.posts.map(postBlocks), cuts = new Set([0, 2, 4, 6, 8]);
+  S.posts.forEach(po => { if (po.sys === 'w1r1' || po.sys === 'w2r1') for (let k = 1; k < 8; k++) cuts.add(k); });
+  S.posts.forEach(po => { for (let k = 1; k < 8; k++) if (postNames(po, k).join('،') !== postNames(po, k - 1).join('،')) cuts.add(k); });
+  const cs = [...cuts].sort((a, b) => a - b), cols = cs.slice(0, -1).map((a, i) => [a, cs[i + 1]]);
+  let h = `<thead><tr><th class="time">الوقت</th>${cols.map(([a, b]) => `<th>${L(clock(a * 60))} - ${L(clock(b * 60))}</th>`).join('')}</tr></thead><tbody>`;
+  S.posts.forEach((po, pi) => {
+    h += `<tr><th class="time">${esc(po.name)}</th>`;
+    cols.forEach(([b0, b1]) => {
+      const b = { h0: b0, h1: b1, c: postHour(po, b0) }, span = 1;
+      const c = b.c; if (c.bad) warn++;
+      const cls = c.gap ? 'gap' : c.bad ? 'warn' : !c.names.length ? 'empty' : 'fill';
+      const txt = c.names.length ? c.names.map(n => `<span class="pn">${esc(n)}</span>`).join('') : (c.gap ? '—' : '-');
+      h += `<td colspan="${span}" class="${cls}">${editable ? `<button type="button" class="pcell" data-act="pcell" data-post="${po.id}" data-h0="${b.h0}" data-h1="${b.h1}">${txt}</button>` : txt}</td>`;
+    });
+    h += '</tr>';
+  });
+  return { html: h + '</tbody>', warn };
+}
+function postsGridOld(editable) {
   const slots = S.slots.slice().sort((a, b) => a.s - b.s);
   if (!S.posts.length || !slots.length) return { html: '', warn: 0 };
   let warn = 0;
@@ -2079,10 +2287,21 @@ function postsGrid(editable) {
   return { html: h + '</tbody>', warn };
 }
 function renderPosts() {
-  const D = durMin(), g = postsGrid(true), slots = S.slots.slice().sort((a, b) => a.s - b.s);
-  $('postTable').innerHTML = g.html;
-  $('postWarn').textContent = !S.posts.length ? 'لا توجد مسميات: أضف مسمى من «إضافة وحذف المسميات والتواقيت».'
-    : (g.warn ? `تنبيه: ${g.warn} خانة فيها اسم فرد في راحة خلال هذا الوقت أو مكرر في الوقت نفسه.` : '');
+  const g = postsGrid(true);
+  $('postTable').innerHTML = g.html; renderPostRest();
+  $('postWarn').textContent = !S.posts.length ? 'لا توجد منصات: أضف منصة من «إعداد المنصات وأنظمتها».'
+    : (g.warn ? `تنبيه: ${g.warn} خانة فاضية أو فيها فرد في راحة أو مكرر في نفس الوقت؛ اضغط عليها لتعديلها.` : '');
+  $('postEdit').innerHTML = `<div class="pe">` + S.posts.map((p, i) => `<div class="pcfg">
+    <div class="r"><input data-act="postName" data-id="${p.id}" value="${esc(p.name)}" aria-label="اسم المنصة" style="flex:1;font-weight:700">
+    <button class="sec" data-act="postUp" data-id="${p.id}" ${i === 0 ? 'disabled' : ''}>▲</button><button class="sec" data-act="postDown" data-id="${p.id}" ${i === S.posts.length - 1 ? 'disabled' : ''}>▼</button><button class="danger" data-act="postDel" data-id="${p.id}">✕</button></div>
+    <div class="r"><select data-act="postSys" data-id="${p.id}" aria-label="نظام المنصة" style="flex:1">${Object.keys(PSYS).map(k => `<option value="${k}" ${(p.sys || 'manual') === k ? 'selected' : ''}>${PSYS[k]}</option>`).join('')}</select></div>
+    ${p.sys === 'manual' ? '' : `<div class="r"><input data-act="postPpl" data-id="${p.id}" value="${esc((p.ppl || []).join('، '))}" placeholder="أفراد المنصة بالترتيب، افصل بفاصلة" aria-label="أفراد المنصة" style="flex:1"></div>`}
+    <label class="chk" style="margin:0 0 4px"><input type="checkbox" data-act="postSup" data-id="${p.id}" ${p.sup !== false ? 'checked' : ''}> 🚨 أفرادها يقدرون يساندون في ${esc(MN())}</label>
+    <p class="note" style="margin:2px 0 0">${PSYS_HINT[p.sys || 'manual']}${Object.keys(p.ov || {}).length && p.sys !== 'manual' ? ` <button class="sec" data-act="postReset" data-id="${p.id}" style="min-height:30px;padding:0 10px">↺ إلغاء التعديلات اليدوية</button>` : ''}</p></div>`).join('') +
+    `<div class="pcfg"><div class="r"><input id="newPost" placeholder="منصة جديدة"><button class="sec" data-act="postAdd" style="min-width:80px">إضافة</button></div>
+    <label class="chk" style="margin:0"><input type="checkbox" id="newPostSup"> 🚨 أفرادها يقدرون يساندون في ${esc(MN())}</label></div></div>`;
+  return;
+  const D = durMin(), slots = S.slots.slice().sort((a, b) => a.s - b.s);
   const posts = S.posts.map((p, i) => `<div class="r"><span style="flex:1;font-weight:700">${esc(p.name)}</span>
     <button class="sec" data-act="postUp" data-id="${p.id}" ${i === 0 ? 'disabled' : ''}>▲</button>
     <button class="sec" data-act="postDown" data-id="${p.id}" ${i === S.posts.length - 1 ? 'disabled' : ''}>▼</button>
@@ -2114,7 +2333,9 @@ function fileBase() {
   const pre = custom || (tb ? `${tb}_الفترة_${period}_` : `جدول_التوزيع_الفترة_${period}`);
   return `${pre}${String(i.da).padStart(2, '0')}-${String(i.mo).padStart(2, '0')}-${i.y}`;
 }
-const DEF_TITLE = '', TITLE_HINT = 'جدول توزيع المنصات الأمنية';
+const DEF_MAIN = 'جدول التوزيع';
+const MN = () => normName((typeof S !== 'undefined' && S && S.mainName) || '') || DEF_MAIN;
+const DEF_TITLE = '', TITLE_HINT = 'جدول توزيع المنصات';
 const tPartsOf = () => Object.assign({ crew: true, period: true, day: true, date: true }, S.tParts || {});
 const titleBase = () => normName(S.title || '') || DEF_TITLE || 'جدول التوزيع';
 function exTitle(plain) {
@@ -2127,6 +2348,9 @@ function exTitle(plain) {
 function renderTitleBox() {
   const ti = $('titleIn'); if (!ti) return;
   if (document.activeElement !== ti) ti.value = S.title || '';
+  const mi = $('mainNameIn'); if (mi) { if (document.activeElement !== mi) mi.value = S.mainName || ''; mi.placeholder = DEF_MAIN; }
+  document.querySelectorAll('.mnName').forEach(el => { el.textContent = MN(); });
+  const en = $('exNote'); if (en && en.dataset.tpl) en.textContent = en.dataset.tpl.replace('{MN}', MN());
   ti.placeholder = DEF_TITLE ? DEF_TITLE : 'مثال: ' + TITLE_HINT;
   const tp = tPartsOf(); document.querySelectorAll('[data-tp]').forEach(c => { c.checked = !!tp[c.dataset.tp]; });
   $('titlePrev').innerHTML = '<small>يظهر في الصورة وPDF ونص الواتساب:</small>' + exTitle();
@@ -2373,7 +2597,7 @@ async function previewTables() {
     const box = document.createElement('div'); box.id = 'pvBox';
     box.style.cssText = 'position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.7);display:flex;flex-direction:column;padding:12px;gap:10px;direction:rtl';
     const top = document.createElement('div'); top.style.cssText = 'display:flex;gap:8px;justify-content:space-between;align-items:center;color:#fff;font-weight:700';
-    top.innerHTML = '<span>معاينة التصدير (منصات الطوارئ + المنصات الأخرى)</span>';
+    top.innerHTML = '<span>معاينة التصدير (' + esc(MN()) + ' + المنصات الأخرى)</span>';
     const x = document.createElement('button'); x.textContent = 'إغلاق'; x.style.cssText = 'padding:10px 16px;border-radius:10px;border:0;background:#fff;color:#222;font:inherit'; x.onclick = () => box.remove(); top.appendChild(x);
     const sc = document.createElement('div'); sc.style.cssText = 'flex:1;overflow:auto;background:#fff;border-radius:10px;padding:6px;-webkit-overflow-scrolling:touch';
     const im = document.createElement('img'); im.src = url; im.alt = 'معاينة'; im.style.cssText = 'width:100%;min-width:640px;height:auto;display:block'; sc.appendChild(im);
@@ -2498,7 +2722,9 @@ function scheduleText() {
   if ((S.swaps || []).length) lines.push('', 'التبديلات:', ...S.swaps.map(w => '• ' + swText(w)));
   if (notes.length) lines.push('', 'ملاحظات:', ...notes);
   const g = postsGrid(false);
-  if (S.slots.some(sl => Object.keys(sl.cells || {}).some(k => sl.cells[k]))) {
+  const pl = S.posts.map(po => { const seg = postBlocks(po).filter(b => b.c.names.length).map(b => clock(b.h0 * 60) + '–' + clock(b.h1 * 60) + ' ' + b.c.names.join(' و')); return seg.length ? '• ' + po.name + ': ' + seg.join(' | ') : ''; }).filter(Boolean);
+  if (pl.length) lines.push('', 'المنصات الأخرى:', ...pl);
+  if (false) {
     lines.push('', 'المنصات الأخرى:');
     S.slots.slice().sort((a, b) => a.s - b.s).forEach(sl => { const parts = S.posts.map(po => po.name + ': ' + (sl.cells[po.id] || '-')); lines.push(clock(sl.s) + ' – ' + clock(sl.e) + ' | ' + parts.join(' | ')); });
   }
@@ -2539,8 +2765,8 @@ async function exportCsv() {
   });
   rows.push('');
   const sls = S.slots.slice().sort((a, b) => a.s - b.s);
-  rows.push(['الوقت'].concat(sls.map(sl => clock(sl.s) + ' - ' + clock(sl.e))).map(q).join(','));
-  S.posts.forEach(po => rows.push([po.name].concat(sls.map(sl => sl.cells[po.id] || '-')).map(q).join(',')));
+  rows.push(['المنصة'].concat(Array.from({ length: 8 }, (_, k) => clock(k * 60))).map(q).join(','));
+  S.posts.forEach(po => rows.push([po.name].concat(Array.from({ length: 8 }, (_, k) => postHour(po, k).names.join(' و') || '-')).map(q).join(',')));
   const blob = new Blob(['﻿' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8' });
   try {
     const ok = await downloadBlob(blob, fileBase() + '.csv', { text: rows.join('\n') });
@@ -2906,6 +3132,8 @@ function openGcMenu(btn) {
     }
     if (o && o.dataset.gx2) { e.stopImmediatePropagation(); openSupForm($('gridMore')); return; }
     if (o && o.dataset.sw) { e.stopImmediatePropagation(); doSwapForm(); return; }
+    if (o && o.dataset.pm) { e.stopImmediatePropagation(); postMenuAct(o); return; }
+    if (o && o.dataset.pr) { e.stopImmediatePropagation(); restMenuAct(o); return; }
     if (o && o.dataset.cw) { e.stopImmediatePropagation(); m.hidden = true; const pid = parseInt(o.dataset.cw, 10), h = parseInt(o.dataset.h, 10); snapshot(); setHourIv(pid, h, []); gridDone(h, [pid], `${nameOf(pid)} رجع للعمل في ${clock(h * 60)}.`); return; }
     if (o && o.dataset.sf) {
       e.stopImmediatePropagation();
@@ -3107,6 +3335,9 @@ document.addEventListener('click', e => {
     case 'postDown': movePost(id, 1); break;
     case 'postDel': delPost(id); break;
     case 'postAdd': addPost(); break;
+    case 'postReset': { const po = S.posts.find(x => x.id === id); if (po) { snapshot(); po.ov = {}; save(); renderAll(); msg('أُلغيت التعديلات اليدوية لـ' + po.name + '.', 'ok'); } break; }
+    case 'pcell': openPostMenu(t); break;
+    case 'prest': openRestMenu(t); break;
     case 'slotDel': delSlot(id); break;
     case 'slotAdd': addSlot(); break;
     case 'slotReset': resetSlots(); break;
@@ -3117,6 +3348,9 @@ document.addEventListener('change', e => {
   const id = parseInt(t.dataset.id, 10);
   if (a === 'cell') return setAssign(parseInt(t.dataset.slot, 10), parseInt(t.dataset.post, 10), t.value);
   if (a === 'postName') return renamePost(id, t.value);
+  if (a === 'postSys') return setPostSys(id, t.value);
+  if (a === 'postPpl') return setPostPpl(id, t.value);
+  if (a === 'postSup') { const po = S.posts.find(x => x.id === id); if (po) { snapshot(); po.sup = t.checked; save(); renderAll(); msg(t.checked ? `أفراد «${po.name}» يقدرون يساندون في ${esc(MN())}.` : `أفراد «${po.name}» ما يساندون في ${esc(MN())}.`, 'ok'); } return; }
   if (a === 'slotS') return setSlotTime(id, 's', t.value);
   if (a === 'slotE') return setSlotTime(id, 'e', t.value);
   if (a === 'xname') return setExtraName(parseInt(t.dataset.row, 10), parseInt(t.dataset.col, 10), t.value);
@@ -3228,6 +3462,8 @@ $('exPngTables').addEventListener('click', () => doExport('png', 'tables'));
 $('exPngFull').addEventListener('click', () => doExport('png', 'full'));
 $('exPrint').addEventListener('click', () => { document.querySelectorAll('details.card').forEach(d => { d.dataset.wasOpen = d.open ? '1' : ''; d.open = true; }); setTimeout(() => { window.print(); setTimeout(() => document.querySelectorAll('details.card').forEach(d => { d.open = d.dataset.wasOpen === '1'; }), 500); }, 100); });
 $('fileNameIn').addEventListener('input', () => { S.fileName = $('fileNameIn').value; save(); renderFileNameNote(); });
+$('mainNameIn').addEventListener('input', () => { S.mainName = $('mainNameIn').value.slice(0, 40); save(); renderAll(); });
+$('mainNameIn').addEventListener('change', () => { S.mainName = normName($('mainNameIn').value); save(); renderAll(); });
 $('titleIn').addEventListener('input', () => { S.title = $('titleIn').value.slice(0, 70); save(); renderTitleBox(); if (typeof renderFileNameNote === 'function') renderFileNameNote(); });
 $('titleIn').addEventListener('change', () => { S.title = normName($('titleIn').value); save(); renderTitleBox(); });
 document.querySelectorAll('[data-tp]').forEach(c => c.addEventListener('change', () => { S.tParts = Object.assign(tPartsOf(), { [c.dataset.tp]: c.checked }); save(); renderTitleBox(); }));
@@ -3297,7 +3533,7 @@ $('clearAll').addEventListener('click', () => {
 if (IS_ART) {
   ['exPdfFull', 'exPdfTables', 'exPngTables', 'exPngFull'].forEach(id => { const b = $(id); if (b) b.remove(); });
   $('exShare').hidden = false; $('exShareFull').hidden = false; $('exShare').addEventListener('click', () => shareView('tables')); $('exShareFull').addEventListener('click', () => shareView('full'));
-  const n = $('exNote'); if (n) n.textContent = n.dataset.art;
+  const n = $('exNote'); if (n) { n.dataset.tpl = n.dataset.art; n.textContent = n.dataset.art.replace('{MN}', MN()); }
   const v = $('qView'); if (v) v.remove();
 } else { ['exShare', 'exShareFull'].forEach(id => { const b = $(id); if (b) b.remove(); }); }
 
@@ -3306,6 +3542,78 @@ setInterval(() => { try { if (S && S.people.length) renderCovBar(Engine.analyze(
   S = load();
   if (!S) { S = freshState(true); doGenerate(); save(); }
   renderAll();
+})();
+</script>
+<script>
+(function(){
+  const $$=id=>document.getElementById(id);
+  const main=document.querySelector('main'); const secs=[...main.querySelectorAll(':scope>section.card')];
+  const sSet=secs[0], sStats=secs[1], sMain=secs[2], sPosts=secs[3], sExp=secs[4];
+  const mk=(k,cls)=>{const d=document.createElement('div');d.className='tp '+(cls||'');d.dataset.tab=k;return d;};
+  const P={people:mk('people'),tables:mk('tables','tpT'),edit:mk('edit'),share:mk('share'),set:mk('set')};
+  sSet.parentNode.insertBefore(P.people,sSet);
+  ['tables','edit','share','set'].forEach((k,i,a)=>{ const prev=i?P[a[i-1]]:P.people; prev.after(P[k]); });
+  // people card
+  const pc=document.createElement('section'); pc.className='card'; pc.innerHTML='<h2>👥 الأفراد</h2>';
+  const pick=[ $$('namesIn')&&$$('namesIn').closest('.field'), $$('bOpen'), $$('bBox'), $$('reverseNames')&&$$('reverseNames').parentElement, $$('lastLog'), $$('lastLog')&&$$('lastLog').nextElementSibling, $$('namesList'), $$('supAdd'), $$('swAdd'), $$('capBox'), $$('sugBox'), $$('allowAdj')&&$$('allowAdj').closest('label') ];
+  const gIn=$$('generate'); if(gIn) gIn.style.display='none';
+  pick.forEach(e=>{ if(e && e.parentNode===sSet) pc.appendChild(e); });
+  P.people.appendChild(pc);
+  const u=$$('undo'); if(u) u.style.display='none';
+  // tables
+  sStats.classList.add('statsCard'); P.tables.append(sStats,sMain,sPosts);
+  // edit
+  ['gridCard','restCard'].forEach(id=>{ const e=$$(id); if(e) P.edit.appendChild(e); });
+  // share & settings
+  const tb=sExp.querySelector(':scope>.tBox'); if(tb){ const h=sSet.querySelector(':scope>h2'); const w=document.createElement('div'); w.style.margin='4px 0 12px'; w.appendChild(tb); h.after(w); }
+  const h4=sExp.querySelector(':scope>h2'); if(h4) h4.textContent='📤 المشاركة';
+  P.share.appendChild(sExp);
+  const h0=sSet.querySelector(':scope>h2'); if(h0) h0.textContent='⚙️ الإعدادات';
+  const clr=$$('clearAll'); const clrBox=clr&&clr.closest('.btns'); if(clrBox) sSet.appendChild(clrBox);
+  P.set.appendChild(sSet);
+  // bottom bar
+  const bar=$$('expBar'); bar.classList.add('tabbed');
+  const TABS=[['people','👥','الأفراد'],['tables','📋','الجداول'],['edit','✋','تعديل'],['share','📤','مشاركة'],['set','⚙️','الإعدادات']];
+  const fab=document.createElement('div'); fab.id='fab'; bar.appendChild(fab);
+  const und=$$('qUndo'); if(und) fab.appendChild(und);
+  const right=document.createElement('div'); right.style.display='flex'; right.style.order='1'; right.style.gap='8px'; fab.appendChild(right);
+  const gen=$$('qGen'), shr=$$('qShareBar'), view=$$('qView');
+  if(gen){ const l=gen.querySelector('.lb'); if(l) l.textContent='إنشاء الجدول'; }
+  [gen,shr].forEach(b=>{ if(b){ b.classList.remove('sec'); b.classList.add('ctx'); right.appendChild(b); } });
+  const fix=document.createElement('button'); fix.type='button'; fix.className='ctx danger'; fix.innerHTML='🩹 إصلاح النقص'; fix.hidden=true; right.appendChild(fix);
+  fix.addEventListener('click',()=>{ const g=$$('gridFix'); if(g) g.click(); });
+  if(view){ view.classList.remove('sec'); view.style.width='100%'; view.style.marginBottom='8px'; const x=sExp.querySelector('.xbtns'); if(x) x.before(view); }
+  const tbtn={};
+  TABS.forEach(([k,ic,lb])=>{ const b=document.createElement('button'); b.type='button'; b.className='tabB'; b.dataset.t=k; b.innerHTML='<span class="ti">'+ic+'</span><span>'+lb+'</span>'; b.addEventListener('click',()=>{ try{buzz();}catch(e){} go(k,true); }); bar.appendChild(b); tbtn[k]=b; });
+  let cur=null;
+  function ctx(){
+    const sh=(e,v)=>{ if(e && e.hidden!==v) e.hidden=v; };
+    sh(gen, cur!=='people'); sh(shr, cur!=='tables');
+    const g=$$('gridFix'); sh(fix, !(cur==='edit' && g && !g.hidden));
+  }
+  function go(k,top){
+    if(!P[k]) k='tables'; cur=k;
+    Object.entries(P).forEach(([n,el])=>el.classList.toggle('on',n===k));
+    Object.entries(tbtn).forEach(([n,b])=>b.classList.toggle('on',n===k));
+    if(k==='edit'){ const g=$$('gridCard'); if(g && !g.open) g.open=true; }
+    try{localStorage.setItem('tabV1',k);}catch(e){}
+    ctx(); badge();
+    if(top) window.scrollTo({top:0,behavior:'auto'});
+    setTimeout(()=>window.dispatchEvent(new Event('resize')),30);
+  }
+  function badge(){
+    const b=gen&&gen.querySelector('.gbad'); const t=tbtn.tables; let el=t.querySelector('.tb');
+    const n=b?b.textContent:''; if(!n){ if(el) el.remove(); return; }
+    if(!el){ el=document.createElement('span'); el.className='tb'; t.appendChild(el); } if(el.textContent!==n) el.textContent=n;
+  }
+  // any code that scrolls to / focuses a hidden element switches tab first
+  const paneOf=el=>el&&el.closest&&el.closest('.tp');
+  const reveal=el=>{ const p=paneOf(el); if(p && !p.classList.contains('on')) go(p.dataset.tab,false); };
+  const oSI=Element.prototype.scrollIntoView; Element.prototype.scrollIntoView=function(){ reveal(this); return oSI.apply(this,arguments); };
+  const oF=HTMLElement.prototype.focus; HTMLElement.prototype.focus=function(){ reveal(this); return oF.apply(this,arguments); };
+  new MutationObserver(()=>{ ctx(); badge(); }).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
+  let first='tables'; try{ first=localStorage.getItem('tabV1') || ((S&&S.people&&S.people.length)?'tables':'people'); }catch(e){}
+  go(first,false);
 })();
 </script>
 
