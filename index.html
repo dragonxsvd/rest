@@ -483,6 +483,27 @@ body:not(.simple) .advSum{display:none}
 #fab .ctx[hidden]{display:none!important}
 main{padding-bottom:150px!important}
 @media print{.tp{display:block!important}#fab{display:none!important}}
+
+#fab .pvB{width:46px;min-width:46px;padding:0;justify-content:center;background:var(--bg);color:var(--brand);border:1px solid var(--line);font-size:1.25rem;display:flex!important;align-items:center}
+#fab .pvB[hidden]{display:none!important}
+#fab .pvB .pvDot{position:absolute;top:-3px;left:-3px;width:14px;height:14px;border-radius:7px;background:var(--bad);box-shadow:0 0 0 2px var(--bg);display:none}
+#fab .pvB.fresh .pvDot{display:block}
+#fab .pvB.fresh{animation:pvPulse 1.2s ease-out 2}
+@keyframes pvPulse{0%{box-shadow:0 0 0 0 rgba(121,111,86,.55)}100%{box-shadow:0 0 0 14px rgba(121,111,86,0)}}
+#pvSheet{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(0,0,0,.35)}
+#pvSheet[hidden]{display:none}
+#pvSheet .pvBox{background:var(--bg);border-radius:18px 18px 0 0;max-height:86vh;display:flex;flex-direction:column;box-shadow:0 -6px 24px rgba(0,0,0,.2);padding-bottom:env(safe-area-inset-bottom,0px)}
+#pvSheet .pvHead{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+#pvSheet .pvHead b{flex:1;font-size:1rem;color:var(--h2)}
+#pvSheet .pvHead button{min-height:40px;padding:0 12px}
+#pvSheet .pvBody{overflow:auto;-webkit-overflow-scrolling:touch;padding:10px 10px 16px}
+#pvSheet .pvBody h3{margin:12px 0 6px;font-size:.95rem;color:var(--h2)}
+#pvSheet .pvBody h3:first-child{margin-top:0}
+#pvSheet .pvBody .wrap{overflow-x:auto}
+#pvSheet .pvBody table{pointer-events:none}
+#pvSheet .pvBody td,#pvSheet .pvBody th{position:static!important;transform:none!important}
+#pvSheet .pvBody .cnt{display:none!important}
+@media print{#pvSheet{display:none!important}}
 </style>
 
 <script>(function(){var u=navigator.userAgent||"";if(/iP(hone|ad|od)/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))document.documentElement.classList.add("ios");})();document.documentElement.setAttribute("dir","rtl");document.documentElement.setAttribute("lang","ar");</script>
@@ -530,6 +551,8 @@ main{padding-bottom:150px!important}
           <option value="w1r1">ساعة عمل / ساعة راحة (بدون حد أدنى)</option>
           <option value="rot">تناوب بالدقائق (حسب عدد الأفراد)</option>
         </select></div>
+      <div class="field" id="bigField" style="display:none"><label for="bigLast">العدد الأكبر على رأس العمل (لما يكون عدد الأفراد فردي)</label>
+        <select id="bigLast"><option value="0">في البداية (أول ساعتين)</option><option value="1">في النهاية (آخر ساعتين)</option></select></div>
       <div class="field adv" id="targetField"><label for="target">الراحة المطلوبة لكل فرد</label>
         <select id="target">
           <option value="auto">أقصى راحة ممكنة حسب الحد الأدنى (موصى به)</option>
@@ -638,7 +661,7 @@ main{padding-bottom:150px!important}
         <li><b>ضغطة على الخانة:</b> تبديل بين «عمل» و«راحة».</li>
         <li><b>ضغطة مطوّلة على الخانة:</b> راحة كاملة أو نصف ساعة (أول/آخر 30 دقيقة)، تبديل مع فرد آخر في نفس الساعة، نقل الراحة إلى ساعة أخرى، أو تثبيت الخانة 🔒.</li>
         <li><b>ضغطتين سريعة على خانة راحة:</b> نقل الراحة لساعة ثانية مباشرة.</li>
-        <li><b>ضغطة على رقم العدد تحت الساعة:</b> مين في راحة فيها، وترجّع أي واحد للعمل.</li>
+        <li><b>ضغطة على رقم العدد تحت الساعة:</b> منو في راحة فيها، وترجّع أي واحد للعمل.</li>
         <li><b>↩ فوق الجدول:</b> تراجع عن آخر تعديل.</li>
         <li><b>ضغطة على اسم الفرد:</b> عمل كامل الوردية، إعادة توزيع راحته تلقائياً، أو تبديل جدوله كاملاً مع فرد آخر.</li>
         <li><b>الخانة المثبّتة 🔒</b> تبقى كما هي عند «إنشاء الجدول» أو إعادة التوزيع التلقائي.</li>
@@ -955,7 +978,7 @@ const Engine = (() => {
     const N = ids.length, D = Math.round(cfg.durationH * 60), out = { breaks: [], notes: [], level: 'ok' };
     if (N === 0) return badOut('لا يوجد أفراد: أضف الأسماء أولاً.');
     if (N < 2) return badOut('يلزم فردان على الأقل لهذا النظام.');
-    const q = Math.floor(D / 4), a = Math.ceil(N / 2);
+    const q = Math.floor(D / 4), a = (cfg.bigLast && N % 2) ? Math.floor(N / 2) : Math.ceil(N / 2);
     ids.forEach((id, i) => {
       (i < a ? [1, 3] : [0, 2]).forEach(k => out.breaks.push({ person: id, s: k * q, e: (k + 1) * q }));
     });
@@ -968,7 +991,7 @@ const Engine = (() => {
     const N = ids.length, D = Math.round(cfg.durationH * 60), out = { breaks: [], notes: [], level: 'ok' };
     if (N === 0) return badOut('لا يوجد أفراد: أضف الأسماء أولاً.');
     if (N < 2) return badOut('يلزم فردان على الأقل لهذا النظام.');
-    const a = Math.ceil(N / 2), H = Math.floor(D / 60);
+    const a = (cfg.bigLast && N % 2) ? Math.floor(N / 2) : Math.ceil(N / 2), H = Math.floor(D / 60);
     ids.forEach((id, i) => { for (let h = 0; h < H; h++) { if ((i < a) === (h % 2 === 1)) out.breaks.push({ person: id, s: h * 60, e: (h + 1) * 60 }); } });
     out.breaks.sort((x, y) => x.s - y.s);
     out.notes.push(`نظام ساعة عمل / ساعة راحة: ${a} أفراد يبدؤون بالعمل والبقية يبدؤون بالراحة ثم يتبدّلون كل ساعة (بدون حد أدنى للتغطية).`);
@@ -1458,7 +1481,7 @@ function bApply() {
   if (HOUR_SYS()) { W.forEach(p => { S.locks[p.id + '_' + h] = 0; }); R.forEach(p => { S.locks[p.id + '_' + h] = 1; }); }
   // order for systems that follow list order
   const rest = S.people.filter(p => !listed.has(p.id));
-  if (sys === 'w1r1' || sys === 'w2r2') S.people = (h % (sys === 'w1r1' ? 2 : 4) < (sys === 'w1r1' ? 1 : 2) ? W.concat(R) : R.concat(W)).concat(rest);
+  if (sys === 'w1r1' || sys === 'w2r2') { const g0 = h % (sys === 'w1r1' ? 2 : 4) < (sys === 'w1r1' ? 1 : 2) ? W : R; S.people = (g0 === W ? W.concat(R) : R.concat(W)).concat(rest); const NN = S.people.length; if (NN % 2) { if (g0.length === Math.floor(NN / 2)) S.settings.bigLast = true; else if (g0.length === Math.ceil(NN / 2)) delete S.settings.bigLast; } }
   else S.people = R.concat(W).concat(rest);
   const r0 = doGenerate();
   // sort rows by first rest time (stable)
@@ -1625,7 +1648,7 @@ function readSettings() {
   if (!SHIFTS[sh]) errs.push('اختر المناوبة');
   if (!Number.isInteger(minOn) || minOn < 0 || minOn > 999) errs.push('الحد الأدنى للتغطية يجب أن يكون عدداً صحيحاً غير سالب');
   if (errs.length) { renderSettings(); msg(errs.join(' — '), 'bad'); return false; }
-  const next = { shift: sh, startTime: SHIFTS[sh].start, durationH: 8, minOn, restLen: rest, target: t === 'auto' ? 'auto' : parseInt(t, 10), maxWork: 120, system: sys, rotLen: $('rotLen').value === 'auto' ? 'auto' : parseInt($('rotLen').value, 10), autoRegen: S.settings.autoRegen !== false };
+  const next = { shift: sh, startTime: SHIFTS[sh].start, durationH: 8, minOn, restLen: rest, target: t === 'auto' ? 'auto' : parseInt(t, 10), maxWork: 120, system: sys, bigLast: ((sys === 'w2r2' || sys === 'w1r1') && $('bigLast').value === '1') ? true : undefined, rotLen: $('rotLen').value === 'auto' ? 'auto' : parseInt($('rotLen').value, 10), autoRegen: S.settings.autoRegen !== false };
   if (JSON.stringify(next) === JSON.stringify(S.settings)) return false;
   snapshot(); S.settings = next; return true;
 }
@@ -1768,6 +1791,8 @@ function renderSettings() {
   $('crew').value = String(S.crew || 1); $('shift').value = s.shift; $('minOn').value = s.minOn; $('target').value = String(s.target);
   $('peakOn').checked = !!S.peak.on; $('peakBox').style.display = S.peak.on ? '' : 'none'; $('peakOn').disabled = noMin();
   $('peakChips').innerHTML = Array.from({ length: 8 }, (_, k) => { const a = adjOf(k), kd = a > 0 ? 'pk' : a < 0 ? 'qt' : ''; return `<div class="hstep ${kd}"><div class="hh">${clock(k * 60)}</div><div class="vv"><button class="sec" data-act="adjUp" data-h="${k}" aria-label="زيادة">+</button><b>${Math.max(0, s.minOn + a)}</b><button class="sec" data-act="adjDn" data-h="${k}" aria-label="نقصان">−</button></div></div>`; }).join('');
+  $('bigLast').value = s.bigLast ? '1' : '0'; $('bigField').style.display = (s.system === 'w2r2' || s.system === 'w1r1') ? '' : 'none';
+  const bl = $('bigLast'); if (bl) { const w1 = s.system === 'w1r1'; bl.options[0].text = w1 ? 'في البداية (أول ساعة)' : 'في البداية (أول ساعتين)'; bl.options[1].text = w1 ? 'في النهاية (آخر ساعة)' : 'في النهاية (آخر ساعتين)'; }
   $('system').value = s.system || 'auto'; $('autoRegen').checked = s.autoRegen !== false; $('allowAdj').checked = !!S.allowAdj; $('allowAdj').closest('label').style.display = (s.system === 'w2r1') ? '' : 'none'; $('targetField').style.display = (s.system || 'auto') === 'auto' ? '' : 'none';
 }
 function renderExcl() {
@@ -2017,6 +2042,7 @@ function reverseTable() {
   const old = S.people.map(p => p.name), rev = old.slice().reverse(), mp = {};
   old.forEach((n, i) => { mp[n] = rev[i]; });
   S.people.reverse();
+  const rs = S.settings.system; if ((rs === 'w2r2' || rs === 'w1r1') && S.people.length % 2) { if (S.settings.bigLast) delete S.settings.bigLast; else S.settings.bigLast = true; }
   S.slots.forEach(sl => { Object.keys(sl.cells || {}).forEach(k => { if (mp[sl.cells[k]]) sl.cells[k] = mp[sl.cells[k]]; }); });
   const r = doGenerate(); save(); renderAll();
   msg(('تم عكس الجدول: صار الأول أخيراً والأخير أولاً في الراحة وفي المنصات الأخرى. ' + r.notes.join(' ')).trim(), r.level === 'ok' ? 'ok' : r.level);
@@ -2065,7 +2091,7 @@ function rotateNext() {
   const r = doGenerate();
   const fair = fairLastHour();
   save(); renderAll();
-  msg(('تم تدوير الأسماء: من ارتاح أولاً صار آخراً، وأُنشئ جدول الغد.' + (hadLocks ? ' أُلغي تثبيت خانات اليوم 🔒.' : '') + (fair.length ? ' راحة آخر ساعة بكرة بالدور: ' + fair.join('، ') + '.' : '') + ' ' + r.notes.join(' ')).trim(), r.level === 'ok' ? 'ok' : r.level);
+  msg(('تم تدوير الأسماء: من ارتاح أولاً صار آخراً، وأُنشئ جدول الغد.' + (hadLocks ? ' أُلغي تثبيت خانات اليوم 🔒.' : '') + (fair.length ? ' راحة آخر ساعة باجر بالدور: ' + fair.join('، ') + '.' : '') + ' ' + r.notes.join(' ')).trim(), r.level === 'ok' ? 'ok' : r.level);
 }
 function clearAssign() { snapshot(); S.slots.forEach(sl => { sl.cells = {}; }); S.posts.forEach(po => { po.ppl = []; po.ov = {}; }); save(); renderAll(); msg('تم مسح الأسماء من المنصات الأخرى.', 'ok'); }
 function setAssign(slotId, postId, val) {
@@ -2826,7 +2852,7 @@ function renderDraft() {
   bar.hidden = !draftOn;
   if (draftOn) bar.innerHTML = `<span>📝 مسودة: ${draftN ? draftN + (draftN === 1 ? ' تعديل' : ' تعديلات') : 'عدّل براحتك، بدون رسائل بعد كل ضغطة'}</span><button type="button" id="gDraftOk">✔ تم</button><button type="button" class="sec" id="gDraftCancel">↩ إلغاء الكل</button>`;
 }
-function draftStart() { draftOn = true; draftU = undoStack.length; draftN = 0; draftP = new Set(); renderDraft(); msg('وضع المسودة: عدّل كذا خانة، ولما تخلص اضغط «✔ تم» لمراجعة واحدة.', 'ok'); }
+function draftStart() { draftOn = true; draftU = undoStack.length; draftN = 0; draftP = new Set(); renderDraft(); msg('وضع المسودة: عدّل أكثر من خانة، ولما تخلص اضغط «✔ تم» لمراجعة واحدة.', 'ok'); }
 function draftDone() {
   const pids = [...draftP], n = draftN; draftOn = false; renderDraft();
   if (!n) return msg('ما فيه تعديلات في المسودة.', 'ok');
@@ -3367,7 +3393,7 @@ document.addEventListener('change', e => {
   if (a === 'norest') setNoRest(id, t.checked);
   if (a === 'allowrest') setAllowRest(id, t.checked);
 });
-['shift', 'minOn', 'target', 'system', 'rotLen'].forEach(id => $(id).addEventListener('change', onSettingsChange));
+['shift', 'minOn', 'target', 'system', 'rotLen', 'bigLast'].forEach(id => $(id).addEventListener('change', onSettingsChange));
 $('crew').addEventListener('change', () => { snapshot(); S.crew = parseInt($('crew').value, 10); save(); renderAll(); msg('تم تحديد ' + CREWS[S.crew - 1] + '.', 'ok'); });
 $('peakOn').addEventListener('change', () => setPeakOn($('peakOn').checked));
 $('exPdfFull').addEventListener('click', () => doExport('pdf', 'full'));
@@ -3614,6 +3640,40 @@ setInterval(() => { try { if (S && S.people.length) renderCovBar(Engine.analyze(
   new MutationObserver(()=>{ ctx(); badge(); }).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
   let first='tables'; try{ first=localStorage.getItem('tabV1') || ((S&&S.people&&S.people.length)?'tables':'people'); }catch(e){}
   go(first,false);
+})();
+</script>
+<script>
+(function(){
+  const $$=id=>document.getElementById(id);
+  const fab=$$('fab'); if(!fab) return;
+  const right=fab.querySelector(':scope>div')||fab;
+  const pv=document.createElement('button'); pv.type='button'; pv.className='pvB'; pv.title='معاينة الجدول'; pv.setAttribute('aria-label','معاينة الجدول');
+  pv.innerHTML='👁<span class="pvDot"></span>'; right.insertBefore(pv,right.firstChild);
+  const sh=document.createElement('div'); sh.id='pvSheet'; sh.hidden=true; sh.className='noprint';
+  sh.innerHTML='<div class="pvBox"><div class="pvHead"><b>👁 معاينة الجدول</b><button type="button" class="sec" id="pvGo">📋 فتح الجداول</button><button type="button" class="sec" id="pvX" aria-label="إغلاق">✕</button></div><div class="pvBody" id="pvBody"></div></div>';
+  document.body.appendChild(sh);
+  const tab=()=>{ const p=document.querySelector('.tp.on'); return p?p.dataset.tab:''; };
+  const strip=el=>{ el.removeAttribute('id'); el.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id')); el.querySelectorAll('[style]').forEach(x=>{ x.style.transform=''; }); el.style.zoom=''; return el; };
+  function fill(){
+    const b=$$('pvBody'); b.innerHTML='';
+    const add=(title,tbl)=>{ if(!tbl) return; const h=document.createElement('h3'); h.textContent=title; const w=document.createElement('div'); w.className='wrap'; const c=strip(tbl.cloneNode(true)); const rows=[...c.rows]; if(rows.length>1){ const n=rows[0].cells.length; for(let j=n-1;j>=0;j--){ const body=rows.slice(1).map(r=>r.cells[j]).filter(Boolean); if(body.length && body.every(td=>td.classList.contains('xin') && !((td.querySelector('input')||{}).value||'').trim())) rows.forEach(r=>{ if(r.cells[j]) r.cells[j].remove(); }); } } w.appendChild(c); b.append(h,w); };
+    const mn=document.querySelector('.mnName'); add(mn?mn.textContent:'الجدول',$$('mainTable'));
+    const pt=$$('postTable'); if(pt && pt.rows && pt.rows.length>1) add('المنصات الأخرى',pt);
+    requestAnimationFrame(()=>b.querySelectorAll('.wrap').forEach(w=>{ const t=w.firstChild; if(!t) return; t.style.zoom=''; for(let i=0;i<5;i++){ const k=(w.clientWidth-2)/w.scrollWidth; if(k>=0.999) break; t.style.zoom=Math.max(.4,(parseFloat(t.style.zoom)||1)*k*0.99).toFixed(3); } }));
+  }
+  function open(){ fill(); sh.hidden=false; pv.classList.remove('fresh'); document.body.style.overflow='hidden'; }
+  function close(){ sh.hidden=true; document.body.style.overflow=''; }
+  pv.addEventListener('click',()=>{ try{buzz();}catch(e){} open(); });
+  sh.addEventListener('click',e=>{ if(e.target===sh) close(); });
+  $$('pvX').addEventListener('click',close);
+  $$('pvGo').addEventListener('click',()=>{ close(); const b=document.querySelector('.tabB[data-t=tables]'); if(b) b.click(); });
+  function vis(){ const t=tab(); const v=!(t==='tables'||t==='share'); if(pv.hidden===v) pv.hidden=!v; if(!v) pv.classList.remove('fresh'); }
+  let ready=false; setTimeout(()=>{ready=true;},800);
+  const mark=()=>{ if(!ready) return; const t=tab(); if(t==='tables'||t==='share') return; if(!pv.classList.contains('fresh')){ pv.classList.remove('fresh'); void pv.offsetWidth; pv.classList.add('fresh'); } if(!sh.hidden) fill(); };
+  ['mainTable','postTable'].forEach(id=>{ const t=$$(id); if(t) new MutationObserver(mark).observe(t,{childList:true,subtree:true,characterData:true,attributes:true}); });
+  document.querySelectorAll('.tp').forEach(t=>new MutationObserver(vis).observe(t,{attributes:true,attributeFilter:['class']}));
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !sh.hidden) close(); });
+  vis();
 })();
 </script>
 
