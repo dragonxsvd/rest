@@ -3,11 +3,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<title>جدول توزيع الراحة</title>
+<title>جدول توزيع الأفراد</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="جدول الراحة">
+<meta name="apple-mobile-web-app-title" content="جدول التوزيع">
 <meta name="theme-color" content="#5a5038">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -852,7 +852,7 @@ header .hChip{font-size:.72rem;background:rgba(255,255,255,.16);padding:3px 9px;
 <script>(function(){var u=navigator.userAgent||"";if(/iP(hone|ad|od)/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))document.documentElement.classList.add("ios");})();document.documentElement.setAttribute("dir","rtl");document.documentElement.setAttribute("lang","ar");</script>
 
 <header>
-  <h1>جدول توزيع الراحة</h1>
+  <h1>جدول توزيع الأفراد</h1>
   <p>مناوبة 8 ساعات — توزيع تلقائي للراحة مع الحفاظ على الحد الأدنى للتغطية</p>
 </header>
 <div id="qMenu" class="noprint" hidden><button type="button" data-a="rev">عكس الجدول (قلب الترتيب)</button><button type="button" data-a="copy">نسخ نص الجدول للواتساب</button><button type="button" data-a="clear" id="qClear" class="dng">مسح كل البيانات</button></div>
@@ -4597,7 +4597,9 @@ setInterval(() => { try { if (S && S.people.length) renderCovBar(Engine.analyze(
       h+='<div class="nwTop"><div class="nwClock"><b class="ltr">'+clock(T)+'</b><span class="nwCov '+(c.n?'bad':'ok')+'">'+(c.n?'⚠ '+covTxt(c):'✔ التغطية سليمة')+'</span></div>'+
         (nt<0?'<div class="nwNext">ما فيه تبديل باقي في الوردية.</div>':'<div class="nwNext"><div class="nwBar"><i style="width:'+pct+'%"></i></div><div class="nwNt">التبديل الياي <b class="ltr">'+clock(nt)+'</b> · بعد <b>'+(nt-T)+'</b> دقيقة</div>'+
         ((out.length||inn.length)?'<div class="nwSw">'+(out.length?'<span class="o">☕ '+out.map(p=>esc(p.name)).join('، ')+'</span>':'')+(inn.length?'<span class="i">✔ '+inn.map(p=>esc(p.name)).join('، ')+'</span>':'')+'</div>':'')+'</div>')+'</div>';
-    } else h+='<div class="nwTop"><div class="nwNext">الوردية مب شغالة الحين. تقدر تجهّز الغياب والمتدربين قبل البداية.</div></div>';
+    } else { const d0=window.__now?new Date(window.__now):new Date(), m0=d0.getHours()*60+d0.getMinutes(), off=((m0-startMin())%1440+1440)%1440, until=1440-off, since=off-480;
+      const dur=m=>{ const hh=Math.floor(m/60), mm=m%60, hs=hh===0?'':hh===1?'ساعة':hh===2?'ساعتين':hh+' ساعات'; const ms=!mm?'':mm===1?'دقيقة':mm===2?'دقيقتين':mm<=10?mm+' دقايق':mm+' دقيقة'; return [hs, ms].filter(Boolean).join(' و'); };
+      h+='<div class="nwTop"><div class="nwNext">'+(until<=since?'⏳ الوردية تبدأ بعد '+dur(until)+'. راجع الأسماء والراحات.':'✔ خلص الدوام. لا تنسى «🔄 جدول الغد» عشان البريكات تمشي بالدور.')+'</div></div>'; }
     const rows=S.people.map(p=>{ const st=stateOf(p,T), tr=p.mentor&&pById(p.mentor); return {p,st,k:tr?'tr':st.k,tr}; });
     const cnt=k=>rows.filter(r=>k==='all'||r.k===k).length;
     const F=[['all','الكل'],['rest','☕ راحة'],['work','✔ عمل'],['tr','🧑‍🎓'],['gone','🚫']].filter(([k])=>k==='all'||cnt(k));
