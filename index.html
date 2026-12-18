@@ -785,6 +785,65 @@ header .hChip{font-size:.72rem;background:rgba(255,255,255,.16);padding:3px 9px;
 #waSheet .waN{font-size:.8rem;color:var(--muted);margin:6px 0}
 #waSheet .waE{font-weight:800;color:var(--h2)}
 @media print{#waSheet{display:none!important}}
+
+#hqBox{padding:10px 0 0;margin:0;background:transparent}
+#hqBox .hqT{display:none!important}
+#nowSheet .bd[hidden]{display:none!important}
+#nwSeg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:8px 12px 0;padding:4px;border-radius:14px;background:#ebe6da}
+#nwSeg button{all:unset;box-sizing:border-box;text-align:center;min-height:40px;border-radius:11px;font-weight:800;font-size:.9rem;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+#nwSeg button.on{background:var(--bg);color:var(--h2);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+#nwSeg i{font-style:normal;font-size:.72rem;background:#fdecea;color:var(--bad);border-radius:9px;padding:0 6px}
+#nwSeg i:empty{display:none}
+#hqBox .hqWa{width:100%;min-height:46px;margin:10px 0 4px;border-radius:14px;background:#25d366;border-color:#25d366;color:#fff;font-weight:800}
+#hqBox .hqWa i{font-style:normal;background:#fff;color:#1a8f47;border-radius:10px;padding:0 7px;margin-inline-start:4px}
+#hqBox .hqT{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:8px;margin-bottom:8px;min-height:40px;cursor:pointer}
+#hqBox.cl .hqT{margin-bottom:0}
+#hqBox .hqT b{flex:1;font-size:.95rem;color:var(--h2)}
+#hqBox .hqT i{font-style:normal;color:var(--muted);font-size:.9rem;width:20px;text-align:center}
+#hqBox .hqSum{font-size:.74rem;font-weight:800;padding:3px 8px;border-radius:10px}
+#hqBox .hqSum.ok{background:#eef6ef;color:#1d6b3a}
+#hqBox .hqSum.bad{background:#fdecea;color:var(--bad)}
+#hqBox.cl{padding:6px 10px}
+#hqBox .hqN{display:flex;align-items:center;gap:6px}
+#hqBox .hqN button{min-width:44px;min-height:44px;padding:0;border-radius:12px;font-size:1.2rem}
+#hqBox .hqN .hh{flex:1;text-align:center;font-weight:800;font-size:1.05rem;color:var(--h2)}
+#hqBox .hqN .hh small{display:block;font-size:.74rem;font-weight:700}
+#hqBox .hqN .hh small.ok{color:#1d6b3a}
+#hqBox .hqN .hh small.bad{color:var(--bad)}
+#hqBox .hqL{margin-top:8px;border-radius:12px;padding:6px 8px 2px}
+#hqBox .hqL.w{background:#eef6ef}
+#hqBox .hqL.r{background:#fbf3e3}
+#hqBox .hqL p{margin:0 0 4px;font-size:.78rem;font-weight:800;color:var(--muted)}
+#hqBox .ch{display:flex;flex-wrap:wrap;gap:6px}
+#hqBox .ch button{all:unset;box-sizing:border-box;min-height:42px;padding:0 14px;margin-bottom:6px;border-radius:21px;background:#fff;border:1.5px solid var(--line);font-weight:800;font-size:.9rem;color:var(--h2);display:inline-flex;align-items:center;gap:4px;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
+#hqBox .ch button.sel{background:var(--brand);color:#fff;border-color:var(--brand)}
+#hqBox .ch button.ok{border-color:#25a35a;box-shadow:inset 0 0 0 1.5px #25a35a}
+#hqBox .ch button.no{opacity:.55;border-style:dashed}
+#hqBox .ch button.drg{opacity:.3}
+#hqBox .ch button.tg{box-shadow:inset 0 0 0 2px #d9a441}
+#hqBox .ch button small{font-weight:700;opacity:.75}
+#hqBox .hqA{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+#hqBox .hqA button{min-height:40px;padding:0 12px;font-size:.84rem;border-radius:12px}
+#hqBox .hqS{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+#hqBox .hqS::-webkit-scrollbar{display:none}
+#hqBox .hqS button{flex:1 0 42px;min-height:50px;padding:2px 0;border-radius:12px;background:#eef6ef;border:1.5px solid #cfe5d4;color:#1d6b3a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+#hqBox .hqS button b{font-size:.95rem;line-height:1.1}
+#hqBox .hqS button small{font-size:.68rem;font-weight:700}
+#hqBox .hqS button.bad{background:#fdecea;border-color:#f3b9b2;color:var(--bad)}
+#hqBox .hqS button.now{box-shadow:inset 0 -3px 0 #d9a441}
+#hqBox .hqS button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+#hqBox .hqH{margin:6px 0 0;font-size:.8rem;font-weight:800;text-align:center}
+#hqBox .hqH.ok{color:#1d6b3a}
+#hqBox .hqH.bad{color:var(--bad)}
+#hqBox .ch button>span{display:flex;flex-direction:column;align-items:center;line-height:1.15;padding:3px 0}
+#hqBox .ch button .sb{font-size:.68rem;font-weight:700;opacity:.7}
+#hqBox .hqM{margin-top:6px;border-radius:12px;padding:6px 8px 2px;background:#f3f0e8}
+#hqBox .hqM p{margin:0 0 4px;font-size:.78rem;font-weight:800;color:var(--muted)}
+#hqBox .hqTip{margin:6px 0 0;font-size:.76rem;color:var(--muted)}
+#gridTable thead th.hqOn,#gridTable th.hr.hqOn{box-shadow:inset 0 -3px 0 #d9a441}
+#gridTable thead th:not(:first-child),#gridTable th.hr{cursor:pointer}
+.hqGhost{position:fixed;z-index:95;background:var(--brand);color:#fff;font-weight:800;padding:8px 14px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.3);pointer-events:none;transform:translate(-50%,-60%)}
+@media print{#hqBox{display:none!important}}
 </style>
 
 <script>(function(){var u=navigator.userAgent||"";if(/iP(hone|ad|od)/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))document.documentElement.classList.add("ios");})();document.documentElement.setAttribute("dir","rtl");document.documentElement.setAttribute("lang","ar");</script>
@@ -4457,22 +4516,22 @@ setInterval(() => { try { if (S && S.people.length) renderCovBar(Engine.analyze(
     if(!S.sent||!S.people.length) return [];
     const d=diffOf(S.sent,S), L=[];
     d.forEach(x=>{
-      if(!x.pb){ L.push('➖ '+x.name+': انشال من الجدول'); return; }
-      if(!x.pa){ L.push('➕ '+x.name+': انضاف'+(x.ob.length?'، راحته '+x.ob.map(fmtB).join(' و '):'')); return; }
-      if(x.pb.absent&&!x.pa.absent){ L.push('🚫 '+x.name+': غير متواجد'); return; }
-      if(!x.pb.absent&&x.pa.absent) L.push('✔ '+x.name+': رجع');
+      if(!x.pb){ L.push('➖ '+x.name+': طلع من الجدول'); return; }
+      if(!x.pa){ L.push('➕ '+x.name+': انضاف للجدول'+(x.ob.length?'، وبريكه '+x.ob.map(fmtB).join(' و '):'')); return; }
+      if(x.pb.absent&&!x.pa.absent){ L.push('🚫 '+x.name+': غير متواجد اليوم'); return; }
+      if(!x.pb.absent&&x.pa.absent) L.push('✔ '+x.name+': رجع على الدور');
       const wa=winH(x.pa).join('-'), wb=winH(x.pb).join('-');
-      if(wa!==wb&&!x.pb.absent){ const w=winH(x.pb); L.push('⏰ '+x.name+': متواجد من '+clock(w[0]*60)+' إلى '+clock(w[1]*60)); }
+      if(wa!==wb&&!x.pb.absent){ const w=winH(x.pb); L.push('⏰ '+x.name+': على الدور من '+clock(w[0]*60)+' لين '+clock(w[1]*60)); }
       const ka=new Set(x.oa.map(fmtB)), kb=new Set(x.ob.map(fmtB));
       const rm=x.oa.filter(b=>!kb.has(fmtB(b))), ad=x.ob.filter(b=>!ka.has(fmtB(b)));
-      if(rm.length&&ad.length) L.push('☕ '+x.name+': راحته '+ad.map(fmtB).join(' و ')+' (بدل '+rm.map(fmtB).join(' و ')+')');
-      else if(ad.length) L.push('☕ '+x.name+': انضافت له راحة '+ad.map(fmtB).join(' و '));
-      else if(rm.length) L.push('☕ '+x.name+': انشالت راحته '+rm.map(fmtB).join(' و '));
+      if(rm.length&&ad.length) L.push('☕ '+x.name+': بريكه صار '+ad.map(fmtB).join(' و ')+' بدال '+rm.map(fmtB).join(' و '));
+      else if(ad.length) L.push('☕ '+x.name+': انضاف له بريك '+ad.map(fmtB).join(' و '));
+      else if(rm.length) L.push('☕ '+x.name+': انلغى بريكه '+rm.map(fmtB).join(' و ')+' ويكمل دوره');
     });
     return L;
   }
   function waText(){ const L=waLines(), T=shiftNow(); const tt=(typeof S.title==='string'&&S.title.trim())?S.title.trim()+'\n':'';
-    return '🔄 تعديل على جدول الراحة'+(T>=0?' ('+clock(T)+')':'')+'\n'+tt+'\n'+L.map(l=>'• '+l).join('\n')+'\n\nباقي الجدول بدون تغيير.'; }
+    return '🔄 تعديل على جدول التوزيع'+(T>=0?' ('+clock(T)+')':'')+'\n'+tt+'\n'+L.map(l=>'• '+l).join('\n')+'\n\nباقي الجدول نفسه ما تغيّر.'; }
   const wa=document.createElement('div'); wa.id='waSheet'; wa.hidden=true; wa.className='noprint';
   wa.innerHTML='<div class="box"><div class="hd"><b>💬 رسالة التعديل</b><button type="button" class="sec" id="waX" aria-label="إغلاق">✕</button></div><div class="bd" id="waBd"></div></div>';
   document.body.appendChild(wa);
@@ -4630,14 +4689,16 @@ setInterval(() => { try { if (S && S.people.length) renderCovBar(Engine.analyze(
   const lg=document.querySelector('#mainTable')&&document.querySelector('#mainTable').closest('section').querySelector('.legend');
   if(lg){ const n=document.createElement('p'); n.className='note noprint'; n.style.margin='6px 0 0'; n.textContent='📍 اضغط رقم العمود أو اضغط مطوّلاً على اسم الفرد، وتطلع لك إجراءاته: استدعاء، يطلع، غير متواجد، تأخر، بدّل، انقل راحته، متدرب.'; lg.after(n); }
   if(!S.sent&&S.breaks&&S.breaks.length) markSent();
+  try{ const _sn=snapshot; snapshot=function(){ try{ if(!S.sent&&S.breaks&&S.breaks.length) markSent(); }catch(_){} return _sn.apply(this,arguments); }; }catch(_){}
+  { const ba=$$('bApply'); if(ba) ba.addEventListener('click',()=>setTimeout(()=>{ if(S.breaks&&S.breaks.length) markSent(); },0)); }
   try{ const _rg=regenerate; regenerate=function(){ const r=_rg.apply(this,arguments); try{ markSent(); }catch(_){} return r; }; }catch(_){}
   try{ const _sv=shareView; shareView=function(){ markSent(); return _sv.apply(this,arguments); }; }catch(_){}
   try{ const _si=shareImg; shareImg=function(){ markSent(); return _si.apply(this,arguments); }; }catch(_){}
   try{ const _de=doExport; doExport=function(){ markSent(); return _de.apply(this,arguments); }; }catch(_){}
   { const cp=$$('copyText'); if(cp) cp.addEventListener('click',()=>markSent()); }
-  { const cp=$$('copyText'); const host=cp?cp.parentElement:null; if(host){ const b=document.createElement('button'); b.type='button'; b.id='waShare'; b.className='sec'; b.innerHTML='💬 رسالة التعديل (بدل إرسال الجدول كامل)'; b.style.cssText='width:100%;margin:8px 0'; b.addEventListener('click',()=>{ try{buzz();}catch(_){} openWa(); }); host.parentElement.insertBefore(b,host); } }
+  { const cp=$$('copyText'); const host=cp?cp.parentElement:null; if(host){ const b=document.createElement('button'); b.type='button'; b.id='waShare'; b.className='sec'; b.innerHTML='💬 رسالة التعديل (بدل إرسال الجدول كامل)'; b.style.cssText='width:100%;margin:8px 0'; b.addEventListener('click',()=>{ try{buzz();}catch(_){} openWa(); }); cp.before(b); } }
   window.__wa={openWa,waLines,waText,markSent,bestNow,diffOf};
-  window.__now2={open,sim,C};
+  window.__now2={open,sim,C,render};
   renderAll();
 })();
 </script>
@@ -4828,6 +4889,119 @@ setInterval(() => { try { if (S && S.people.length) renderCovBar(Engine.analyze(
   ['shift','crew'].forEach(id=>{ const e=$$(id); if(e) e.addEventListener('change',()=>setTimeout(upd,50)); });
   upd(); setTimeout(setBar,300);
   if(!S.people.length){ const t=document.querySelector('.tabB[data-t=people]'); if(t) t.click(); }
+})();
+</script>
+<script>
+(function(){
+  const $$=id=>document.getElementById(id);
+  const card=$$('gridCard'); const sh=$$('nowSheet'); if(!sh) return;
+  const bx=sh.querySelector('.box'), hd=bx.querySelector('.hd'), nb=$$('nwBd');
+  const seg=document.createElement('div'); seg.id='nwSeg';
+  seg.innerHTML='<button type="button" data-m="p">👥 الأفراد</button><button type="button" data-m="h">⚡ بالساعة <i></i></button>';
+  hd.after(seg);
+  const wrap=document.createElement('div'); wrap.className='bd'; wrap.id='hqWrap'; nb.after(wrap);
+  const box=document.createElement('div'); box.id='hqBox'; box.className='noprint'; wrap.appendChild(box);
+  let MODE='p'; try{ MODE=localStorage.getItem('nwMode')==='h'?'h':'p'; }catch(_){}
+  function setMode(m){ MODE=m; try{ localStorage.setItem('nwMode',m); }catch(_){} nb.hidden=m==='h'; wrap.hidden=m!=='h'; seg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===m)); sel=null; if(m==='h') render(); else if(window.__now2&&window.__now2.render) window.__now2.render(); }
+  seg.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; try{buzz();}catch(_){} setMode(b.dataset.m); });
+  let H=null, sel=null; const OPEN=true; const setOpen=()=>{};
+  new MutationObserver(()=>{ if(!sh.hidden){ if(MODE==='h'){ H=null; render(); } } }).observe(sh,{attributes:true,attributeFilter:['hidden']});
+  const pOf=id=>S.people.find(p=>p.id===id);
+  const nowH=()=>{ const n=shiftNow(); return n>=0?Math.floor(n/60):-1; };
+  const nH=A=>A.hours.length;
+  function rows(A){ const w=[], r=[]; S.people.forEach((p,i)=>{ if(p.absent||(A.hours[H].away||[])[i]) return; const c=hourCover(p.id,H); (c>=30?r:w).push({p,c}); }); return {w,r}; }
+  const swapFn=(a,b)=>()=>{ const ia=hourIv(a,H), ib=hourIv(b,H); setHourIv(a,H,ib); setHourIv(b,H,ia); };
+  function mvHTML(pid,A){ const p=pOf(pid); if(lockedAt(pid,H)) return ''; const hs=[];
+    for(let k=0;k<A.hours.length;k++){ if(k===H||!presentAt(p,k)||lockedAt(pid,k)||hourCover(pid,k)>0) continue; hs.push('<button type="button" class="'+(simEval(moveFn(pid,H,k),[pid]).ok?'ok':'no')+'" data-mv="'+k+'">'+clock(k*60)+'</button>'); }
+    return hs.length?'<div class="hqM"><p>☕ أو انقل راحة '+esc(p.name)+' إلى:</p><div class="ch">'+hs.join('')+'</div></div>':''; }
+  const score=()=>{ const A=Engine.analyze(cfgE(),ids(),S.breaks); return {d:shortAll(A).d, v:A.perPerson.filter(x=>x.maxWork>x.lim).length}; };
+  function regenLive(upto){ const keep=JSON.stringify(S.locks||{}); if(!S.locks) S.locks={};
+    for(let h=0;h<=upto;h++) S.people.forEach(p=>{ const k=p.id+'_'+h; if(k in S.locks) return; const c=hourCover(p.id,h); if(c===0) S.locks[k]=0; else if(c>=60) S.locks[k]=1; });
+    doGenerate(); S.locks=JSON.parse(keep); }
+  function judge(a,b){ // 'ok' swap alone fine, 'ok2' fine after re-ordering later hours, 'no'
+    const st=JSON.stringify(S), us=undoStack.length; const s0=score(); let res='no';
+    try{ swapFn(a,b)(); const s1=score(); if(s1.d<=s0.d&&s1.v<=s0.v) res='ok'; else if(H<7){ regenLive(H); const s2=score(); if(s2.d<=s0.d&&s2.v<=s0.v) res='ok2'; } }catch(e){ console.error(e); }
+    S=JSON.parse(st); undoStack.length=us; return res; }
+  function render(A){
+    if(!S.people.length){ box.innerHTML=''; box.hidden=true; return; } box.hidden=false;
+    A=A||Engine.analyze(cfgE(),ids(),S.breaks);
+    if(H===null||H>=nH(A)) H=Math.max(0,nowH());
+    if(H>=nH(A)) H=0;
+    const {w,r}=rows(A), hr=A.hours[H], tot=hr.min+extraCount(H), ok=tot>=hr.req;
+    if(sel!=null&&!w.concat(r).some(x=>x.p.id===sel)) sel=null;
+    const selRest=sel!=null&&r.some(x=>x.p.id===sel);
+    const cand={}; if(sel!=null) (selRest?w:r).forEach(x=>{ cand[x.p.id]=judge(sel,x.p.id); });
+    const sub=(x,rest)=>{ const bs=S.breaks.filter(q=>q.person===x.p.id).sort((m,n)=>m.s-n.s); if(rest){ let e=H*60; bs.forEach(q=>{ if(q.s<=e&&q.e>e) e=q.e; }); return '↩ '+clock(e); } const nx=bs.find(q=>q.s>=H*60+60); return nx?'☕ '+clock(nx.s):'بدون راحة'; };
+    const rk={ok:0,ok2:1,no:2}; const ordC=L=>sel==null?L:L.slice().sort((m,n)=>(rk[cand[m.p.id]]??3)-(rk[cand[n.p.id]]??3));
+    let star=null; if(sel!=null){ const best=ordC(selRest?w:r)[0]; if(best&&cand[best.p.id]&&cand[best.p.id]!=='no') star=best.p.id; }
+    const chip=(x,rest)=>{ const id=x.p.id; const cls=id===sel?'sel':(cand[id]==='ok2'?'ok':cand[id]||''); return '<button type="button" class="'+cls+'" data-q="'+id+'">'+(id===star?'⭐ ':'')+(cand[id]==='ok2'?'↻ ':'')+'<span>'+esc(x.p.name)+(x.c>0&&x.c<60?' '+x.c+'د':'')+'<small class="sb ltr">'+sub(x,rest)+'</small></span></button>'; };
+    const shortN=A.hours.filter((x,k)=>x.min+extraCount(k)<x.req).length;
+    { const ic=seg.querySelector('i'); if(ic){ ic.textContent=shortN?'⚠'+shortN:''; } }
+    let h='<button type="button" class="hqT" data-tg="1" aria-expanded="'+(OPEN?'true':'false')+'"><b>⚡ تعديل سريع بالساعة</b><span class="hqSum '+(shortN?'bad':'ok')+'">'+(shortN?'⚠ نقص في '+shortN+(shortN===1?' ساعة':' ساعات'):'✔ التغطية سليمة')+'</span><i>'+(OPEN?'▴':'▾')+'</i></button>';
+    if(!OPEN){ box.innerHTML=h; box.classList.add('cl'); markTh(); return; } box.classList.remove('cl');
+    const nw=nowH();
+    h+='<div class="hqS">'+A.hours.map((x,k)=>{ const t=x.min+extraCount(k), bad=t<x.req; return '<button type="button" data-hs="'+k+'" class="'+(k===H?'on ':'')+(bad?'bad ':'')+(k===nw?'now':'')+'"><b>'+clock(k*60).slice(0,2)+'</b><small>'+t+'/'+x.req+'</small></button>'; }).join('')+'</div>';
+    h+='<p class="hqH ltr '+(ok?'ok':'bad')+'">'+clock(H*60)+'–'+clock(H*60+60)+(H===nw?' · الحين':'')+' · '+(ok?'✔ ':'⚠ ')+'على رأس العمل '+tot+' من '+hr.req+'</p>';
+    h+='<div class="hqL w"><p>✔ عمل ('+w.length+')</p><div class="ch">'+ordC(w).map(x=>chip(x,false)).join('')+'</div></div>';
+    h+='<div class="hqL r"><p>☕ راحة ('+r.length+')</p><div class="ch">'+ordC(r).map(x=>chip(x,true)).join('')+'</div></div>';
+    if(sel!=null){ const p=pOf(sel); h+='<div class="hqA"><button type="button" class="sec" data-one="1">'+(selRest?'✔ '+esc(p.name)+' يشتغل هالساعة بس':'☕ '+esc(p.name)+' يرتاح هالساعة بس')+'</button><button type="button" class="sec" data-cl="1">✕ إلغاء</button></div>'+(selRest?mvHTML(sel,A):'')+'<p class="hqTip">اضغط اسم في '+(selRest?'«عمل»':'«راحة»')+' وتتبدّل حالتهم فوراً. الأخضر يمدي بدون مشاكل، و↻ يعني بترتّب الساعات بعدها بروحها.</p>'; }
+    else h+='<div class="hqA"><button type="button" class="sec" data-rg="1">↻ رتّب الساعات بعد '+clock(H*60+60)+'</button></div><p class="hqTip">اضغط اسمين: واحد من «عمل» وواحد من «راحة»، ويتبادلون. اضغط مطوّلاً واسحب الاسم على اسم ثاني عشان تغيّر الترتيب.</p>';
+    try{ const n=window.__wa?window.__wa.waLines().length:0; if(n) h+='<button type="button" class="hqWa" data-wa2="1">💬 رسالة التعديل <i>'+n+'</i></button>'; }catch(_){}
+    box.innerHTML=h; markTh();
+  }
+  function markTh(){ document.querySelectorAll('#gridTable .hqOn').forEach(x=>x.classList.remove('hqOn')); if(!OPEN) return;
+    const th=S.gridFlip?document.querySelectorAll('#gridTable tbody th.hr')[H]:document.querySelectorAll('#gridTable thead th')[H+1]; if(th) th.classList.add('hqOn'); }
+  try{ const _rg=renderGrid; renderGrid=function(A){ _rg.apply(this,arguments); try{ render(A); }catch(e){ console.error(e); } }; }catch(_){}
+  box.addEventListener('click',e=>{
+    if(box.dataset.nod) return;
+    const t=e.target.closest('button'); if(!t) return;
+    if(t.dataset.wa2){ try{ window.__wa.openWa(); }catch(_){} return; }
+    if(t.dataset.tg){ setOpen(!OPEN); return; }
+    if(t.dataset.hs!==undefined){ H=+t.dataset.hs; sel=null; render(); return; }
+    if(t.dataset.mv!==undefined&&sel!=null){ const id=sel, k=+t.dataset.mv, from=H; sel=null; snapshot(); moveFn(id,from,k)(); S.breaks.forEach(b=>{ if(b.person===id) b.manual=true; }); gridDone(k,[id],'☕ راحة '+pOf(id).name+' انتقلت من '+clock(from*60)+' إلى '+clock(k*60)+'.'); return; }
+    if(t.dataset.cl){ sel=null; render(); return; }
+    if(t.dataset.q){ const id=+t.dataset.q; try{buzz();}catch(_){}
+      if(sel==null||sel===id){ sel=sel===id?null:id; render(); return; }
+      const A=Engine.analyze(cfgE(),ids(),S.breaks), {w,r}=rows(A), inR=x=>r.some(y=>y.p.id===x);
+      if(inR(sel)===inR(id)){ sel=id; render(); return; }
+      const a=sel, b=id; sel=null; const j=judge(a,b); snapshot(); swapFn(a,b)();
+      const ra=inR(a)?a:b, wk=ra===a?b:a, txt='⇄ الساعة '+clock(H*60)+': '+pOf(ra).name+' يشتغل، و'+pOf(wk).name+' يرتاح';
+      if(j==='ok2'){ regenLive(H); gFlash={h:null,pids:[a,b]}; save(); renderAll(); gFlash=null; msg(txt+'، وترتّبت الساعات بعدها عشان ما أحد يتعدّى حد العمل. التغطية سليمة ✔','ok',['↩ تراجع',()=>undo()]); return; }
+      gridDone(H,[a,b],txt+'.');
+      return; }
+    if(t.dataset.one&&sel!=null){ const id=sel; sel=null; const rest=hourCover(id,H)>=30; snapshot(); applyHour(id,H,!rest,true); gridDone(H,[id],(rest?'✔ ':'☕ ')+pOf(id).name+(rest?' يشتغل':' يرتاح')+' الساعة '+clock(H*60)+'.'); return; }
+    if(t.dataset.rg){ regenAfter(); return; }
+  });
+  function regenAfter(){
+    const keep=JSON.stringify(S.locks||{}); snapshot();
+    if(!S.locks) S.locks={};
+    for(let h=0;h<=H;h++) S.people.forEach(p=>{ const k=p.id+'_'+h; if(k in S.locks) return; const c=hourCover(p.id,h); if(c===0) S.locks[k]=0; else if(c>=60) S.locks[k]=1; });
+    const r0=doGenerate(); S.locks=JSON.parse(keep);
+    save(); renderAll(); const sa=shortAll(Engine.analyze(cfgE(),ids(),S.breaks));
+    msg('↻ ترتّبت الساعات بعد '+clock(H*60+60)+'، واللي قبلها ما تغيّر. التغطية '+(sa.n?'ينقص '+sa.n+(sa.n===1?' ساعة':' ساعات'):'سليمة ✔'),sa.n?'warn':'ok',['↩ تراجع',()=>undo()]);
+  }
+  // tap an hour heading in the grid
+  document.addEventListener('click',e=>{ const th=e.target.closest&&e.target.closest('#gridTable thead th, #gridTable tbody th.hr'); if(!th||th.classList.contains('nm')||th.classList.contains('cn')) return;
+    let h; if(S.gridFlip){ h=[...document.querySelectorAll('#gridTable tbody th.hr')].indexOf(th); } else { h=th.cellIndex-1; }
+    if(h<0) return; const tb=document.querySelector('.tabB[data-t=now]'); if(sh.hidden&&tb) tb.click(); setMode('h'); setTimeout(()=>{ H=h; sel=null; render(); wrap.scrollTop=0; },0); });
+  // long-press drag chip onto chip = reorder people
+  let hold=null, drag=null, sx=0, sy=0;
+  const clr=()=>box.querySelectorAll('.tg').forEach(x=>x.classList.remove('tg'));
+  const end=()=>{ clearTimeout(hold); hold=null; if(drag){ drag.g.remove(); clr(); const c=box.querySelector('.drg'); if(c) c.classList.remove('drg'); } drag=null; };
+  const hit=(x,y)=>{ const el=document.elementFromPoint(x,y); return el&&el.closest?el.closest('#hqBox .ch button'):null; };
+  box.addEventListener('pointerdown',e=>{ const b=e.target.closest('.ch button'); if(!b) return; sx=e.clientX; sy=e.clientY; const id=+b.dataset.q;
+    hold=setTimeout(()=>{ hold=null; const g=document.createElement('div'); g.className='hqGhost'; g.textContent='⠿ '+pOf(id).name; g.style.left=sx+'px'; g.style.top=sy+'px'; document.body.appendChild(g); b.classList.add('drg'); drag={id,g}; try{navigator.vibrate&&navigator.vibrate(15);}catch(_){} },380); });
+  document.addEventListener('pointermove',e=>{ if(hold&&Math.hypot(e.clientX-sx,e.clientY-sy)>8){ clearTimeout(hold); hold=null; } if(!drag) return; drag.g.style.left=e.clientX+'px'; drag.g.style.top=e.clientY+'px'; clr(); const t=hit(e.clientX,e.clientY); if(t&&+t.dataset.q!==drag.id) t.classList.add('tg'); });
+  document.addEventListener('touchmove',e=>{ if(drag) e.preventDefault(); },{passive:false});
+  document.addEventListener('pointerup',e=>{ if(!drag){ end(); return; } const id=drag.id, t=hit(e.clientX,e.clientY); end(); box.dataset.nod='1'; setTimeout(()=>{ delete box.dataset.nod; },60);
+    if(t&&+t.dataset.q!==id){ const to=+t.dataset.q; snapshot(); const p=pOf(id); S.people=S.people.filter(x=>x.id!==id); S.people.splice(S.people.findIndex(x=>x.id===to),0,p); save(); renderAll(); msg('⠿ '+p.name+' صار قبل '+pOf(to).name+' في الترتيب.','ok',['↩ تراجع',()=>undo()]); }
+  });
+  document.addEventListener('pointercancel',end);
+  box.addEventListener('contextmenu',e=>{ if(e.target.closest('.ch button')) e.preventDefault(); });
+  // help line
+  const hl=card&&card.querySelector('.ghelp ul'); if(hl){ const li=document.createElement('li'); li.innerHTML='<b>⚡ أسرع تبديل:</b> اضغط على الساعة في رأس الجدول، ويفتح لك «📍 الحالة» على هالساعة: اسم من «عمل» واسم من «راحة»، ويتبادلون فوراً.'; hl.prepend(li); }
+  window.__hq={render,setMode,setH:h=>{H=h;sel=null;render();}};
+  setMode(MODE);
 })();
 </script>
 
