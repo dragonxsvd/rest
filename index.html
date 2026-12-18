@@ -847,6 +847,33 @@ header .hChip{font-size:.72rem;background:rgba(255,255,255,.16);padding:3px 9px;
 
 #postTable th.time .pFlip{display:block;margin:4px auto 0;min-height:30px;padding:0 10px;font-size:.74rem;border-radius:15px;background:var(--bg);border:1px solid var(--line);color:var(--h2);font-weight:800}
 @media print{.pFlip{display:none!important}}
+
+/* 1) status board = full page above the bottom bar */
+#nowSheet{background:var(--bg)!important;top:0!important}
+#nowSheet .box{height:100%!important;border-radius:0!important;box-shadow:none!important;padding-top:env(safe-area-inset-top,0px)}
+#nowSheet .bd{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+body.nwOpen{overflow:hidden!important;overscroll-behavior:none}
+/* 3) desktop */
+body.desk main{max-width:1600px;display:grid;grid-template-columns:minmax(440px,.7fr) minmax(0,1.7fr);gap:0 18px;align-items:start}
+body.desk main>*{grid-column:1/-1}
+body.desk main>.dcol{grid-column:auto;min-width:0}
+body.desk .dcol>.tp{display:block!important;min-width:0}
+body.desk .dcol>.tp:empty{display:none!important}
+body.desk .tHide{display:block!important}
+body.desk #tSeg{display:none!important}
+body.desk #namesList .pc .opts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px;margin-top:6px}
+body.desk #namesList .pc .opts>label{display:flex;flex-direction:column;align-items:stretch;gap:2px;font-size:.74rem;margin:0;min-width:0}
+body.desk #namesList .pc .opts>label select,body.desk #namesList .pc .opts>label input:not([type=checkbox]){width:100%;min-width:0;min-height:36px;font-size:.84rem}
+body.desk #namesList .pc .opts>label.chk2{flex-direction:row;align-items:center;gap:6px}
+body.desk #namesList .pc .opts>label[style*="100%"]{grid-column:span 2}
+body.desk #namesList .pc .opts>label:last-child{flex-direction:column}
+body.desk #namesList .pc .nm>button[data-act=swapOpen],body.desk #namesList .pc .nm>button[data-act=delperson]{display:inline-flex!important}
+body.desk #namesList .pc .psChips{display:none!important}
+body.desk #firstRun{grid-column:1/-1}
+body.desk #nowSheet{left:auto!important;right:0!important;width:min(480px,40vw);border-inline-start:1px solid var(--line);box-shadow:0 0 30px rgba(0,0,0,.18)}
+body.desk #expBar .tabB.dOn{background:#efe9db}
+body.desk .deskNote{display:block}
+.deskNote{display:none;grid-column:1/-1;margin:0 0 8px;font-size:.8rem;color:var(--muted);text-align:center}
 </style>
 
 <script>(function(){var u=navigator.userAgent||"";if(/iP(hone|ad|od)/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))document.documentElement.classList.add("ios");})();document.documentElement.setAttribute("dir","rtl");document.documentElement.setAttribute("lang","ar");</script>
@@ -3656,7 +3683,7 @@ function simEval(fn, pids) {
 function gStats(p, A) { const pp = A.perPerson.find(x => x.id === p.id) || { total: 0, maxWork: 0, lim: 120 }; if (S.gridFlip) return `<small class="${pp.maxWork > pp.lim ? 'bad' : ''}" title="راحة / متصل">${hm(pp.total)}<br>${hm(pp.maxWork)}</small>`; return `<small class="${pp.maxWork > pp.lim ? 'bad' : ''}">راحة ${hm(pp.total)}${S.gridCmp ? ' · ' : '<br>'}متصل ${hm(pp.maxWork)}</small>`; }
 function renderGrid(A) {
   const el = $('gridTable'); if (!el) return;
-  const fx = $('gridFix'); if (fx) fx.hidden = !(S.people.length && shortAll(A).n);
+  const fx = $('gridFix'); if (fx) fx.hidden = draftOn || !(S.people.length && shortAll(A).n);
   if ($('gridCmp')) { $('gridCmp').classList.toggle('armed', !!S.gridCmp); $('gridFlip').classList.toggle('armed', !!S.gridFlip); }
   el.className = 'gridT' + (S.gridCmp ? ' cmp' : '') + (S.gridFlip ? ' flip' : '');
   if (!S.people.length) { el.innerHTML = ''; return; }
@@ -5012,6 +5039,37 @@ setInterval(() => { try { if (S && S.people.length) renderCovBar(Engine.analyze(
   const hl=card&&card.querySelector('.ghelp ul'); if(hl){ const li=document.createElement('li'); li.innerHTML='<b>⚡ أسرع تبديل:</b> اضغط على الساعة في رأس الجدول، ويفتح لك «📍 الحالة» على هالساعة: اسم من «عمل» واسم من «راحة»، ويتبادلون فوراً.'; hl.prepend(li); }
   window.__hq={render,setMode,setH:h=>{H=h;sel=null;render();}};
   setMode(MODE);
+})();
+</script>
+<script>
+(function(){
+  const mq=matchMedia('(min-width: 1000px)');
+  let opened=false;
+  function openAll(){ if(opened) return; opened=true;
+    document.querySelectorAll('main .tp details').forEach(d=>{ const sm=d.querySelector('summary'); if(sm&&/ℹ️/.test(sm.textContent)) return; if(d.id==='anaDet') return; d.open=true; }); }
+  const main=document.querySelector('main'); let c1=null, c2=null, marks={};
+  const P=k=>document.querySelector('.tp[data-tab="'+k+'"]');
+  function wrap(){ if(c1) return; c1=document.createElement('div'); c1.className='dcol'; c2=document.createElement('div'); c2.className='dcol';
+    ['people','set','tables','edit','share'].forEach(k=>{ const el=P(k); if(!el) return; const m=document.createComment('tp-'+k); el.before(m); marks[k]=m; });
+    const first=P('people'); first.before(c1); c1.after(c2);
+    ['people','set','share'].forEach(k=>{ const el=P(k); if(el) c1.appendChild(el); }); ['tables','edit'].forEach(k=>{ const el=P(k); if(el) c2.appendChild(el); }); }
+  function unwrap(){ if(!c1) return; Object.keys(marks).forEach(k=>{ const el=P(k); if(el&&marks[k]) marks[k].replaceWith(el); }); c1.remove(); c2.remove(); c1=c2=null; marks={}; }
+  function apply(){ const on=mq.matches; document.body.classList.toggle('desk',on); if(on){ wrap(); openAll(); try{ renderAll(); }catch(_){} } else unwrap(); }
+  try{ mq.addEventListener('change',apply); }catch(_){ try{ mq.addListener(apply); }catch(__){} }
+  // bottom bar on desktop: jump to the section instead of switching tabs
+  const bar=document.getElementById('expBar');
+  if(bar) bar.addEventListener('click',e=>{
+    if(!document.body.classList.contains('desk')) return;
+    const t=e.target.closest('.tabB'); if(!t) return; const k=t.dataset.t; if(k==='now') return;
+    const pane=document.querySelector('main .tp[data-tab="'+(k==='share'?'set':k)+'"]'); if(!pane) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    const sh=document.getElementById('nowSheet'); if(sh&&!sh.hidden){ const x=document.getElementById('nwX'); if(x) x.click(); }
+    if(k==='edit'){ const g=document.getElementById('gridCard'); if(g) g.open=true; }
+    const top=pane.getBoundingClientRect().top+scrollY-((document.getElementById('covBar')||{}).offsetHeight||0)-70;
+    window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
+    bar.querySelectorAll('.tabB').forEach(b=>b.classList.toggle('dOn',b===t));
+  },true);
+  apply();
 })();
 </script>
 
