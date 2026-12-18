@@ -844,6 +844,9 @@ header .hChip{font-size:.72rem;background:rgba(255,255,255,.16);padding:3px 9px;
 #gridTable thead th:not(:first-child),#gridTable th.hr{cursor:pointer}
 .hqGhost{position:fixed;z-index:95;background:var(--brand);color:#fff;font-weight:800;padding:8px 14px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.3);pointer-events:none;transform:translate(-50%,-60%)}
 @media print{#hqBox{display:none!important}}
+
+#postTable th.time .pFlip{display:block;margin:4px auto 0;min-height:30px;padding:0 10px;font-size:.74rem;border-radius:15px;background:var(--bg);border:1px solid var(--line);color:var(--h2);font-weight:800}
+@media print{.pFlip{display:none!important}}
 </style>
 
 <script>(function(){var u=navigator.userAgent||"";if(/iP(hone|ad|od)/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))document.documentElement.classList.add("ios");})();document.documentElement.setAttribute("dir","rtl");document.documentElement.setAttribute("lang","ar");</script>
@@ -2554,7 +2557,11 @@ function delPost(id) {
 }
 
 const PSYS_RULE = { w4r4: (h, i) => ((h + (i % 2) * 4) % 8) < 4, w2r2: (h, i) => ((h + (i % 2) * 2) % 4) < 2, w1r1: (h, i) => ((h + i) % 2) === 0, w2r1: (h, i) => ((h + (3 - i % 3) % 3) % 3) !== 0, full: () => true, manual: () => false };
-function postAuto(po, h) { const f = PSYS_RULE[po.sys || 'manual'] || PSYS_RULE.manual; return (po.ppl || []).filter((_, i) => f(h, i)); }
+const PFLIP = { w2r2: 2, w1r1: 2, w4r4: 2, w2r1: 3 };
+function postAuto(po, h) { const f = PSYS_RULE[po.sys || 'manual'] || PSYS_RULE.manual, o = po.off || 0; return (po.ppl || []).filter((_, i) => f(h, i + o)); }
+function postRuns(po) { const r = []; for (let h = 0; h < 8; h++) { const k = postNames(po, h).join('، '); const l = r[r.length - 1]; if (l && l.k === k) l.n++; else r.push({ k, n: 1 }); } return r; }
+const canFlip = po => po.sys !== 'full' && new Set(postRuns(po).map(x => x.k).filter(Boolean)).size >= 2;
+function flipPost(id) { const po = S.posts.find(x => x.id === id); if (!po) return; if (!canFlip(po)) return msg('⇄ ' + po.name + ': ما فيه شي ينقلب. لازم يكون فيها فردين أو أكثر في أوقات مختلفة. اكتب أفرادها من «⚙ إعداد المنصات» أو في خانات الجدول.', 'warn'); snapshot(); const first = postNames(po, 0); const useOff = !!PFLIP[po.sys] && (po.ppl || []).length >= 2 && !Object.keys(po.ov || {}).length; let how; if (useOff) { po.off = ((po.off || 0) + 1) % PFLIP[po.sys]; if (!po.off) delete po.off; how = PFLIP[po.sys] === 2 ? 'انقلب الترتيب' : 'تدوّر الترتيب'; } else { const runs = postRuns(po), ks = runs.map(x => x.k); for (let i = 0; i + 1 < ks.length; i += 2) { const t = ks[i]; ks[i] = ks[i + 1]; ks[i + 1] = t; } const ov = {}; let h = 0; runs.forEach((x, i) => { for (let j = 0; j < x.n; j++, h++) ov[h] = ks[i]; }); po.ov = ov; how = 'انقلب الترتيب'; } save(); renderAll(); const now = postNames(po, 0); msg('⇄ ' + po.name + ': ' + how + '. أول ساعة صارت ' + (now.join(' و') || '—') + ' بدل ' + (first.join(' و') || '—') + '.', 'ok', ['↩ تراجع', () => undo()]); }
 function postNames(po, h) { const ov = po.ov || {}; if (h in ov) return String(ov[h] || '').split(/[,،]+/).map(normName).filter(Boolean); return postAuto(po, h); }
 // is this name busy in the emergency-platforms table at hour h?
 function busyMain(name, h) {
@@ -2625,7 +2632,7 @@ function postsGrid(editable) {
   const cs = [...cuts].sort((a, b) => a - b), cols = cs.slice(0, -1).map((a, i) => [a, cs[i + 1]]);
   let h = `<thead><tr><th class="time">الوقت</th>${cols.map(([a, b]) => `<th>${L(clock(a * 60))} - ${L(clock(b * 60))}</th>`).join('')}</tr></thead><tbody>`;
   S.posts.forEach((po, pi) => {
-    h += `<tr><th class="time">${esc(po.name)}</th>`;
+    h += `<tr><th class="time">${esc(po.name)}${editable && po.sys !== 'full' ? `<button type="button" class="pFlip noprint" data-act="postFlip" data-id="${po.id}" aria-label="قلب ترتيب ${esc(po.name)}" title="قلب الترتيب">⇄ قلب</button>` : ''}</th>`;
     cols.forEach(([b0, b1]) => {
       const b = { h0: b0, h1: b1, c: postHour(po, b0) }, span = 1;
       const c = b.c; if (c.bad) warn++;
@@ -2663,7 +2670,7 @@ function renderPosts() {
     : (g.warn ? `تنبيه: ${g.warn} خانة فاضية أو فيها فرد في راحة أو مكرر في نفس الوقت؛ اضغط عليها لتعديلها.` : '');
   $('postEdit').innerHTML = `<div class="pe">` + S.posts.map((p, i) => `<div class="pcfg">
     <div class="r"><input data-act="postName" data-id="${p.id}" value="${esc(p.name)}" aria-label="اسم المنصة" style="flex:1;font-weight:700">
-    <button class="sec" data-act="postUp" data-id="${p.id}" ${i === 0 ? 'disabled' : ''}>▲</button><button class="sec" data-act="postDown" data-id="${p.id}" ${i === S.posts.length - 1 ? 'disabled' : ''}>▼</button><button class="danger" data-act="postDel" data-id="${p.id}">✕</button></div>
+    <button class="sec" data-act="postUp" data-id="${p.id}" ${i === 0 ? 'disabled' : ''}>▲</button><button class="sec" data-act="postDown" data-id="${p.id}" ${i === S.posts.length - 1 ? 'disabled' : ''}>▼</button><button class="danger" data-act="postDel" data-id="${p.id}">✕</button></div>${p.sys !== 'full' ? `<div class="r"><button class="sec" data-act="postFlip" data-id="${p.id}" style="flex:1">⇄ قلب الترتيب (اللي أول يصير ثاني)</button></div>` : ''}
     <div class="r"><select data-act="postSys" data-id="${p.id}" aria-label="نظام المنصة" style="flex:1">${Object.keys(PSYS).map(k => `<option value="${k}" ${(p.sys || 'manual') === k ? 'selected' : ''}>${PSYS[k]}</option>`).join('')}</select></div>
     ${p.sys === 'manual' ? '' : `<div class="r"><input data-act="postPpl" data-id="${p.id}" value="${esc((p.ppl || []).join('، '))}" placeholder="أفراد المنصة بالترتيب، افصل بفاصلة" aria-label="أفراد المنصة" style="flex:1"></div>`}
     <label class="chk" style="margin:0 0 4px"><input type="checkbox" data-act="postSup" data-id="${p.id}" ${p.sup !== false ? 'checked' : ''}> 🚨 أفرادها يقدرون يساندون في ${esc(MN())}</label>
@@ -3741,6 +3748,7 @@ document.addEventListener('click', e => {
     case 'postDown': movePost(id, 1); break;
     case 'postDel': delPost(id); break;
     case 'postAdd': addPost(); break;
+    case 'postFlip': flipPost(id); break;
     case 'postReset': { const po = S.posts.find(x => x.id === id); if (po) { snapshot(); po.ov = {}; save(); renderAll(); msg('أُلغيت التعديلات اليدوية لـ' + po.name + '.', 'ok'); } break; }
     case 'pcell': openPostMenu(t); break;
     case 'prest': openRestMenu(t); break;
