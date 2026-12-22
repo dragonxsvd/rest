@@ -740,7 +740,7 @@ header .hChip{font-size:.72rem;background:rgba(255,255,255,.16);padding:3px 9px;
 .tpT .tHide{display:none!important}
 /* 14) stats folded under the tables */
 #statDet{margin-top:10px}
-#statDet .in2>section{margin:0;box-shadow:none;border:0;padding:0}
+#statDet .in2>section{margin:0;box-shadow:none;border:0;padding:0;background:transparent}
 /* 16) settings sections */
 .setSec h2{margin-top:0}
 
@@ -853,27 +853,108 @@ header .hChip{font-size:.72rem;background:rgba(255,255,255,.16);padding:3px 9px;
 #nowSheet .box{height:100%!important;border-radius:0!important;box-shadow:none!important;padding-top:env(safe-area-inset-top,0px)}
 #nowSheet .bd{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 body.nwOpen{overflow:hidden!important;overscroll-behavior:none}
-/* 3) desktop */
-body.desk main{max-width:1600px;display:grid;grid-template-columns:minmax(440px,.7fr) minmax(0,1.7fr);gap:0 18px;align-items:start}
-body.desk main>*{grid-column:1/-1}
-body.desk main>.dcol{grid-column:auto;min-width:0}
-body.desk .dcol>.tp{display:block!important;min-width:0}
-body.desk .dcol>.tp:empty{display:none!important}
+/* 3) desktop: side bar + one section at a time, wide forms */
+body.desk{padding-right:150px!important;padding-bottom:24px!important}
+body.desk main{max-width:1320px}
+body.desk #expBar{top:0!important;bottom:0!important;right:0!important;left:auto!important;width:150px!important;height:100vh!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:6px!important;padding:56px 8px 12px!important;border-top:0!important;border-inline-start:1px solid var(--line)!important;transform:none!important;box-shadow:none!important;overflow:visible}
+body.desk #expBar .tabB{order:1;flex:0 0 auto!important;width:100%!important;max-width:none!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;gap:8px!important;min-height:46px!important;padding:0 10px!important;font-size:.86rem!important;border-radius:11px!important;white-space:nowrap}
+body.desk #expBar .tabB .ti{font-size:1.15rem}
+body.desk #fab{order:2;position:static!important;margin-top:auto!important;width:100%!important;display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:8px!important;padding:10px 0 0!important;border-top:1px solid var(--line)}
+body.desk #fab.scr button{opacity:1!important;pointer-events:auto!important}
+body.desk #covBar{top:0}
 body.desk .tHide{display:block!important}
 body.desk #tSeg{display:none!important}
-body.desk #namesList .pc .opts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px;margin-top:6px}
-body.desk #namesList .pc .opts>label{display:flex;flex-direction:column;align-items:stretch;gap:2px;font-size:.74rem;margin:0;min-width:0}
-body.desk #namesList .pc .opts>label select,body.desk #namesList .pc .opts>label input:not([type=checkbox]){width:100%;min-width:0;min-height:36px;font-size:.84rem}
-body.desk #namesList .pc .opts>label.chk2{flex-direction:row;align-items:center;gap:6px}
-body.desk #namesList .pc .opts>label[style*="100%"]{grid-column:span 2}
-body.desk #namesList .pc .opts>label:last-child{flex-direction:column}
+/* people: cards in two columns, the list in full width as a table */
+body.desk .tp.on[data-tab=people]{display:grid!important;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-auto-flow:row dense;gap:0 16px;align-items:start}
+body.desk .tp[data-tab=people]>section{grid-column:auto;min-width:0}
+body.desk .tp[data-tab=people]>#firstRun{grid-column:1/-1}
+body.desk .tp[data-tab=people]>section:has(#namesList){grid-column:1;grid-row:span 6}
+body.desk .tp[data-tab=people]>section:not(:has(#namesList)):not(#firstRun){grid-column:2}
+body.desk #namesList .pc{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 10px!important}
+body.desk #namesList .pc .nm{flex:1 1 100%;min-width:0}
+body.desk #namesList .pc .nm>input{flex:1 1 auto!important;width:auto!important}
+body.desk #namesList .pc .opts{display:flex!important;flex:1 1 100%;align-items:flex-end;gap:6px;margin:0!important;flex-wrap:nowrap;min-width:0;padding-inline-start:86px}
+body.desk #namesList .pc .opts>label{display:flex;flex-direction:column;align-items:stretch;gap:2px;font-size:.72rem;color:var(--muted);margin:0!important;flex:1 1 0;min-width:0}
+body.desk #namesList .pc .opts>label[style*="100%"]{flex:1.6 1 0!important}
+body.desk #namesList .pc .opts>label.chk2{flex:0 0 auto;flex-direction:column;align-items:center}
+body.desk #namesList .pc .opts>label select,body.desk #namesList .pc .opts>label input:not([type=checkbox]){width:100%;min-width:0;min-height:36px;font-size:.8rem;color:var(--h2);padding-inline:6px}
+body.desk #namesList .pc:not(:first-child) .opts>label{font-size:0;gap:0}
+body.desk #namesList .pc:not(:first-child) .opts>label select,body.desk #namesList .pc:not(:first-child) .opts>label input{font-size:.8rem}
 body.desk #namesList .pc .nm>button[data-act=swapOpen],body.desk #namesList .pc .nm>button[data-act=delperson]{display:inline-flex!important}
-body.desk #namesList .pc .psChips{display:none!important}
-body.desk #firstRun{grid-column:1/-1}
-body.desk #nowSheet{left:auto!important;right:0!important;width:min(480px,40vw);border-inline-start:1px solid var(--line);box-shadow:0 0 30px rgba(0,0,0,.18)}
-body.desk #expBar .tabB.dOn{background:#efe9db}
-body.desk .deskNote{display:block}
-.deskNote{display:none;grid-column:1/-1;margin:0 0 8px;font-size:.8rem;color:var(--muted);text-align:center}
+body.desk #namesList .pc .psChips,body.desk #namesList .advTag{display:none!important}
+body.desk #namesList .pc+.pc{margin-top:4px}
+body.desk #namesList .pc .nm{display:flex!important;align-items:center!important;gap:8px!important}
+body.desk #namesList .pc .nm>*{margin:0!important;align-self:center!important;box-sizing:border-box}
+body.desk #namesList .pc .nm>input{height:44px!important;min-height:44px!important}
+body.desk #namesList .pc .nm>button,body.desk #namesList .pc .nm>.drag{height:44px!important;min-height:44px!important;width:44px!important;min-width:44px!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1!important;font-size:1.05rem!important;vertical-align:middle!important;border-radius:12px!important}
+body.desk #namesList .pc .nm>.no{align-self:center!important}
+body.desk #namesList .pc:not(:first-child) .opts{align-items:center!important}
+body.desk #namesList .pc .opts>label.chk2{align-self:center!important;justify-content:center!important}
+body.desk #namesList .pc .opts>label.chk2 input{width:22px;height:22px;margin:0}
+/* settings in two columns */
+body.desk .tp.on[data-tab=set]{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px;align-items:start}
+body.desk .tp[data-tab=set]>section{min-width:0}
+/* status board: drawer on the other side */
+body.desk #nowSheet{left:0!important;right:auto!important;bottom:0!important;width:min(480px,40vw);border-inline-end:1px solid var(--line);box-shadow:0 0 30px rgba(0,0,0,.18)}
+body.desk #nowSheet .box{height:100%!important}
+body.desk #psSheet,body.desk #pvSheet,body.desk #waSheet{z-index:80!important}
+body.desk #gridCard.full{z-index:75!important}
+#pvSheet .pFlip{display:none!important}
+body.desk #pvSheet .pvBox{max-width:1300px;width:100%;margin:0 auto}
+body.draftOn #status{display:none!important}
+body.draftOn #gridTable small.bad{color:inherit!important}
+body.draftOn #gridTable .fl,body.draftOn #gridTable .flb{box-shadow:none!important;outline:none!important}
+
+header .hChip{cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:.78rem!important;padding:6px 12px!important;border-radius:14px!important;background:rgba(255,255,255,.2)!important;border:1px solid rgba(255,255,255,.35);-webkit-user-select:none;user-select:none}
+header .hChip::after{content:'▾';font-size:.7rem;opacity:.85}
+header .hChip:active{background:rgba(255,255,255,.32)!important}
+#hdSheet{position:fixed;inset:0;z-index:85;display:flex;flex-direction:column;justify-content:flex-start;background:rgba(0,0,0,.35)}
+#hdSheet[hidden]{display:none}
+#hdSheet .box{background:var(--bg);border-radius:0 0 18px 18px;max-height:88vh;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.25);padding:10px 12px 14px;width:100%;max-width:640px;margin:0 auto;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+#hdSheet .hd{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+#hdSheet .hd b{flex:1;color:var(--h2);font-size:1rem}
+#hdSheet .hd button{min-height:40px;padding:0 14px;border-radius:12px;font-weight:800}
+#hdSheet .lbl{margin:10px 0 6px;font-size:.78rem;font-weight:800;color:var(--muted)}
+#hdSheet .chips{display:grid;gap:6px}
+#hdSheet .chips.c3{grid-template-columns:repeat(3,1fr)}
+#hdSheet .chips.c2{grid-template-columns:repeat(2,1fr)}
+#hdSheet .chips button{min-height:48px;border-radius:14px;font-weight:800;font-size:.9rem;padding:0 6px}
+#hdSheet .chips button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+#hdSheet .chips button small{display:block;font-size:.68rem;font-weight:700;opacity:.75}
+#hdSheet .st{margin-top:10px;padding:8px 10px;border-radius:10px;font-size:.84rem;font-weight:800;background:#eef6ef;color:#1d6b3a}
+#hdSheet .st.bad{background:#fdecea;color:var(--bad)}
+body.desk #hdSheet .box{margin-right:auto;margin-left:auto}
+@media print{#hdSheet{display:none!important}}
+
+#pcBar{position:fixed;z-index:72;display:flex;flex-direction:column;gap:6px;padding:8px;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);width:min(380px,calc(100vw - 16px))}
+#pcBar[hidden]{display:none}
+#pcBar .hd{font-size:.78rem;color:var(--muted);font-weight:700;padding:0 2px}
+#pcBar .nms{display:flex;flex-wrap:wrap;gap:5px}
+#pcBar .nms button{min-height:34px;padding:0 12px;margin:0;font-size:.85rem;border-radius:999px;background:var(--away1);color:inherit;border:1px solid var(--line)}
+#pcBar .nms button.on{background:var(--on);color:#fff;border-color:var(--on)}
+#pcBar .pl{display:flex;flex-direction:column;gap:5px}
+#pcBar .pl button{min-height:46px;margin:0;text-align:right;padding:4px 12px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;font-size:.92rem;font-weight:800}
+#pcBar .pl button small{font-size:.74rem;font-weight:600;opacity:.85}
+#pcBar .pl button.sec{background:var(--away1);color:inherit;border:1px solid var(--line)}
+#pcBar .ft{display:flex;gap:6px}
+#pcBar .ft button{flex:1;min-height:36px;margin:0;font-size:.8rem;background:transparent;color:var(--muted);border:1px solid var(--line)}
+table.pt td.pcArm{outline:3px dashed var(--brand);outline-offset:-3px;position:relative}
+table.pt td.pcArm::after{content:'✎';position:absolute;top:2px;left:4px;font-size:.8rem;line-height:1;background:var(--bg);color:var(--brand);border-radius:6px;padding:2px 4px;pointer-events:none}
+body:not(.desk) #postTable{width:100%!important;table-layout:fixed;zoom:1!important}
+body:not(.desk) #postTable th,body:not(.desk) #postTable td{min-width:0!important;width:auto;padding:0 1px;white-space:normal}
+body:not(.desk) #postTable thead th{font-size:.68rem;line-height:1.25;height:auto;padding:4px 1px}
+body:not(.desk) #postTable thead th:not(.time){font-size:0}
+body:not(.desk) #postTable thead th:not(.time) .ltr:first-child{font-size:.6rem;letter-spacing:-.02em}
+body:not(.desk) #postTable thead th:not(.time) .ltr:last-child{display:none}
+body:not(.desk) #postTable th.time{width:26%;font-size:.76rem;line-height:1.3;padding:4px 3px;word-break:break-word}
+body:not(.desk) #postTable td{height:46px}
+body:not(.desk) #postTable button.pcell{min-height:46px;font-size:.8rem;padding:2px 1px}
+body:not(.desk) #postTable .pn{word-break:normal;overflow-wrap:normal;overflow:hidden;text-overflow:ellipsis;line-height:1.2;font-size:.78rem}
+body:not(.desk) #postTable .pFlip{font-size:.66rem;min-height:24px;padding:0 6px;margin-top:3px}
+body:not(.desk) #postTable td.pcEd input.pcIn{font-size:16px;padding:0;min-height:46px}
+body:not(.desk) .fitBtn[data-fit=postTable]{display:none}
+table.pt td.pcEd{outline:3px solid var(--brand);outline-offset:-3px;background:#fff!important;color:#2b2820!important}
+table.pt td.pcEd input.pcIn{min-height:50px;font-size:16px;font-weight:800;color:#2b2820}
 </style>
 
 <script>(function(){var u=navigator.userAgent||"";if(/iP(hone|ad|od)/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))document.documentElement.classList.add("ios");})();document.documentElement.setAttribute("dir","rtl");document.documentElement.setAttribute("lang","ar");</script>
@@ -885,7 +966,7 @@ body.desk .deskNote{display:block}
 <div id="qMenu" class="noprint" hidden><button type="button" data-a="rev">عكس الجدول (قلب الترتيب)</button><button type="button" data-a="copy">نسخ نص الجدول للواتساب</button><button type="button" data-a="clear" id="qClear" class="dng">مسح كل البيانات</button></div>
 <div id="qNav" class="noprint" hidden><button type="button" data-n="mainTable"><span class="mnName">جدول التوزيع</span></button><button type="button" data-n="postTable"><span class="pnName">المنصات الأخرى</span></button><button type="button" data-n="gridCard">الجدول اليدوي (ترتيب الساعات)</button><button type="button" data-n="top">أعلى الصفحة</button><button type="button" data-n="bottom">أسفل الصفحة</button></div>
 <div id="expBar" class="noprint"><button type="button" class="sec ic" id="qUndo" title="تراجع — اضغط مطولاً للإعادة" aria-label="تراجع، واضغط مطولاً للإعادة"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span><span class="lb">تراجع</span><span class="rdot" aria-hidden="true">↻</span></button><button type="button" class="sec ic" id="qGen" title="إنشاء الجدول" aria-label="إنشاء الجدول"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12A9 9 0 0 1 18.5 5.8L21 8"/><path d="M21 3v5h-5"/><path d="M3 21v-5h5"/></svg></span><span class="lb">إنشاء</span></button><button type="button" class="sec ic" id="qAdd" title="إضافة اسم" aria-label="إضافة اسم"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2"/><path d="M19 14v6M16 17h6"/></svg></span><span class="lb">إضافة</span></button><button type="button" class="sec ic" id="qView" title="معاينة" aria-label="معاينة"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="lb">معاينة</span></button><button type="button" class="sec ic" id="qShareBar" title="مشاركة" aria-label="مشاركة" hidden><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span><span class="lb">مشاركة</span></button><button type="button" class="sec ic" id="qGo" title="انتقال سريع" aria-label="انتقال سريع"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/><path d="m16 15 3 3 3-3" transform="translate(-2 0)"/></svg></span><span class="lb">انتقال</span></button><button type="button" class="sec ic" id="qMore" aria-label="المزيد"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/></svg></span><span class="lb">المزيد</span></button></div>
-<div id="gcMenu" class="noprint" hidden></div>
+<div id="gcMenu" class="noprint" hidden></div><div id="pcBar" class="noprint" hidden></div>
 <div id="covBar" class="noprint" aria-label="عدد المتواجدين لكل ساعة"></div>
 
 <main>
@@ -2522,6 +2603,85 @@ function postToMain(name, a, b, sub, noSnap) {
   else { const np = newPerson(S.nextId++, name); Object.assign(np, { wm: 'custom', a, b, sup: true }); S.people.push(np); }
   afterStructureChange(`${name} مساند في ${esc(MN())} ${clock(a * 60)}–${clock(b * 60)}.`, true);
 }
+
+const PC = {};
+function pcDur(n) { return n === 1 ? 'ساعة' : n === 2 ? 'ساعتين' : n + ' ساعات'; }
+function pcRng(r) { return r.map(([a, b]) => '\u2066' + clock(a * 60) + '–' + clock(b * 60) + '\u2069').join(' و '); }
+function pcRngH(r) { return r.map(([a, b]) => `<bdi dir="ltr">${clock(a * 60)}–${clock(b * 60)}</bdi>`).join(' و '); }
+function pcClose(keep) {
+  const bar = $('pcBar'); bar.hidden = true;
+  if (PC.td) { PC.td.classList.remove('pcEd'); const i = PC.td.querySelector('input.pcIn'); if (i) i.remove(); if (PC.btn) PC.btn.hidden = false; }
+  document.removeEventListener('pointerdown', pcOut, true); window.removeEventListener('resize', pcPos);
+  if (window.visualViewport) visualViewport.removeEventListener('resize', pcPos);
+  PC.td = PC.btn = PC.po = null;
+}
+function pcOut(e) { if (PC.td && !PC.td.contains(e.target) && !$('pcBar').contains(e.target)) { const v = PC.inp ? normName(PC.inp.value) : ''; if (PC.inp && v !== PC.orig) pcSave(PC.ops[0].r); else pcClose(); } }
+function pcPos() {
+  if (!PC.td) return; const bar = $('pcBar'), r = PC.td.getBoundingClientRect(), vv = window.visualViewport, vh = vv ? vv.height + vv.offsetTop : innerHeight, top0 = vv ? vv.offsetTop : 0;
+  const bw = bar.offsetWidth, bh = bar.offsetHeight;
+  bar.style.left = Math.max(8, Math.min(innerWidth - bw - 8, r.left + r.width / 2 - bw / 2)) + 'px';
+  let t = r.bottom + 6; if (t + bh > vh - 8) t = r.top - bh - 6; if (t < top0 + 8) t = Math.max(top0 + 8, vh - bh - 8);
+  bar.style.top = t + 'px';
+}
+function pcSave(rs) {
+  const po = PC.po; if (!po) return pcClose(); const v = normName(PC.inp.value);
+  snapshot(); po.ov = po.ov || {};
+  rs.forEach(([a, b]) => { for (let h = a; h < b; h++) po.ov[h] = v; });
+  const pn = po.name; pcClose(); save(); renderAll();
+  const tot = rs.reduce((t, [a, b]) => t + b - a, 0);
+  msg(v ? `${v} في ${pn} · ${pcDur(tot)}${rs.length > 1 ? ' بالتناوب' : ''}` : `انمسحت الخانة في ${pn}.`, 'ok');
+}
+function pcDisarm() { document.querySelectorAll('#postTable td.pcArm').forEach(x => x.classList.remove('pcArm')); PC.arm = null; }
+document.addEventListener('pointerdown', e => { if (PC.arm && !(e.target.closest && e.target.closest('#postTable td.pcArm'))) pcDisarm(); }, true);
+function openPostInline(btn) {
+  const key = btn.dataset.post + ':' + btn.dataset.h0;
+  if (PC.arm !== key) { if (PC.td) pcClose(); pcDisarm(); PC.arm = key; btn.closest('td').classList.add('pcArm'); return; }
+  pcDisarm();
+  if (PC.td) pcClose();
+  const po = S.posts.find(x => x.id === parseInt(btn.dataset.post, 10)); if (!po) return;
+  const a = parseInt(btn.dataset.h0, 10), b = parseInt(btn.dataset.h1, 10), c = postHour(po, a), td = btn.closest('td');
+  const w = ({ w2r2: 2, w4r4: 4, w1r1: 1 })[po.sys] || (b - a), row = [...btn.closest('tr').querySelectorAll('button.pcell')];
+  const ordn = ['الأولى', 'الثانية', 'الثالثة', 'الرابعة', 'الخامسة', 'السادسة', 'السابعة', 'الثامنة'];
+  Object.assign(PC, { po, a, b, td, btn, orig: c.names.join('، ') });
+  const inp = document.createElement('input'); inp.className = 'pcIn'; inp.type = 'text'; inp.value = PC.orig; inp.placeholder = 'اكتب الاسم';
+  inp.setAttribute('enterkeyhint', 'done'); inp.autocomplete = 'off'; PC.inp = inp;
+  btn.hidden = true; td.appendChild(inp); td.classList.add('pcEd');
+  const sys = !!({ w2r2: 1, w4r4: 1, w1r1: 1 })[po.sys], s0 = sys ? Math.floor(a / w) * w : a, s1 = sys ? s0 + w : b;
+  const ops = [{ k: 'one', r: [[s0, s1]], t: `بس هالخانة`, s: `${pcDur(s1 - s0)} · ${pcRngH([[s0, s1]])}` }];
+  const alt = []; for (let x = s0; x + (s1 - s0) <= 8; x += 2 * w) alt.push([x, x + (s1 - s0)]);
+  if (alt.length > 1) {
+    const ix = sys ? alt[1][0] / w : row.findIndex(o => parseInt(o.dataset.h0, 10) === alt[1][0]);
+    const lb = alt.length === 2 ? `+ الخانة ${ix >= 0 && ordn[ix] ? ordn[ix] : 'اللي بعد البريك'}` : '+ بالتناوب لين آخر الدوام';
+    ops.push({ k: 'alt', r: alt, t: lb, s: `${pcDur(s1 - s0)} وبريك ${pcDur(w)} · ${pcRngH(alt)}` });
+  }
+  if (s1 + w <= 8) ops.push({ k: 'two', r: [[s0, s1 + w]], t: 'خانتين ورا بعض', s: `${pcDur(s1 + w - s0)} متصلة · ${pcRngH([[s0, s1 + w]])}` });
+  const nms = [...new Set((po.ppl || []).map(normName).filter(Boolean))];
+  const bar = $('pcBar');
+  bar.innerHTML = `<div class="hd">${esc(po.name)} — ${L(clock(a * 60) + '–' + clock(b * 60))}</div>
+    ${nms.length ? `<div class="nms">${nms.map(n => `<button type="button" data-pcn="${esc(n)}" class="${lc(n) === lc(PC.orig) ? 'on' : ''}">${esc(n)}</button>`).join('')}</div>` : ''}
+    <div class="pl">${ops.map((o, i) => `<button type="button" data-pco="${i}" class="${i ? 'sec' : ''}">${o.t}<small>${o.s}</small></button>`).join('')}</div>
+    <div class="ft"><button type="button" data-pcf="clr">🗑 مسح الخانة</button><button type="button" data-pcf="more">⋯ خيارات أكثر</button><button type="button" data-pcf="x">✕</button></div>`;
+  PC.ops = ops; bar.hidden = false; pcPos();
+  setTimeout(() => { inp.focus(); inp.select(); pcPos(); }, 30);
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); pcSave(PC.ops[0].r); } else if (e.key === 'Escape') pcClose(); });
+  inp.addEventListener('input', () => bar.querySelectorAll('[data-pcn]').forEach(x => x.classList.toggle('on', lc(x.dataset.pcn) === lc(normName(inp.value)))));
+  document.addEventListener('pointerdown', pcOut, true); window.addEventListener('resize', pcPos);
+  if (window.visualViewport) visualViewport.addEventListener('resize', pcPos);
+}
+function pcInit() {
+  const bar = $('pcBar'); if (!bar) return;
+  bar.addEventListener('pointerdown', e => { if (e.target.closest('button')) e.preventDefault(); });
+  bar.addEventListener('click', e => {
+    const t = e.target.closest('button'); if (!t || !PC.po) return;
+    if (t.dataset.pcn != null) { PC.inp.value = t.dataset.pcn; PC.inp.dispatchEvent(new Event('input')); return; }
+    if (t.dataset.pco != null) { if (!normName(PC.inp.value)) { PC.inp.focus(); return msg('اكتب الاسم أو اختاره أول.', 'warn'); } return pcSave(PC.ops[+t.dataset.pco].r); }
+    const f = t.dataset.pcf;
+    if (f === 'clr') { PC.inp.value = ''; return pcSave(PC.ops[0].r); }
+    if (f === 'more') { const btn = PC.btn; pcClose(); return openPostMenu(btn); }
+    pcClose();
+  });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pcInit); else pcInit();
 function openPostMenu(btn) {
   const po = S.posts.find(x => x.id === parseInt(btn.dataset.post, 10)); if (!po) return;
   const a = parseInt(btn.dataset.h0, 10), b = parseInt(btn.dataset.h1, 10), c = postHour(po, a), m = $('gcMenu');
@@ -2660,8 +2820,9 @@ function postsGrid(editable) {
   let h = `<thead><tr><th class="time">الوقت</th>${cols.map(([a, b]) => `<th>${L(clock(a * 60))} - ${L(clock(b * 60))}</th>`).join('')}</tr></thead><tbody>`;
   S.posts.forEach((po, pi) => {
     h += `<tr><th class="time">${esc(po.name)}${editable && po.sys !== 'full' ? `<button type="button" class="pFlip noprint" data-act="postFlip" data-id="${po.id}" aria-label="قلب ترتيب ${esc(po.name)}" title="قلب الترتيب">⇄ قلب</button>` : ''}</th>`;
-    cols.forEach(([b0, b1]) => {
-      const b = { h0: b0, h1: b1, c: postHour(po, b0) }, span = 1;
+    const mcols = []; cols.forEach(([b0, b1]) => { const l = mcols[mcols.length - 1], k = postHour(po, b0).key; if (editable && l && l.k === k && postNames(po, b0).length) { l.b1 = b1; l.n++; } else mcols.push({ b0, b1, k, n: 1 }); });
+    mcols.forEach(({ b0, b1, n }) => {
+      const b = { h0: b0, h1: b1, c: postHour(po, b0) }, span = n;
       const c = b.c; if (c.bad) warn++;
       const cls = c.gap ? 'gap' : c.bad ? 'warn' : !c.names.length ? 'empty' : 'fill';
       const txt = c.names.length ? c.names.map(n => `<span class="pn">${esc(n)}</span>`).join('') : (c.gap ? '—' : '-');
@@ -3777,7 +3938,7 @@ document.addEventListener('click', e => {
     case 'postAdd': addPost(); break;
     case 'postFlip': flipPost(id); break;
     case 'postReset': { const po = S.posts.find(x => x.id === id); if (po) { snapshot(); po.ov = {}; save(); renderAll(); msg('أُلغيت التعديلات اليدوية لـ' + po.name + '.', 'ok'); } break; }
-    case 'pcell': openPostMenu(t); break;
+    case 'pcell': openPostInline(t); break;
     case 'prest': openRestMenu(t); break;
     case 'slotDel': delSlot(id); break;
     case 'slotAdd': addSlot(); break;
@@ -4867,7 +5028,7 @@ setInterval(() => { try { if (S && S.people.length) renderCovBar(Engine.analyze(
   // 1) header
   const hd=document.querySelector('header');
   const chip=document.createElement('span'); chip.className='hChip'; if(hd) hd.appendChild(chip);
-  function hdUpd(){ try{ const sh=$$('shift'), cr=$$('crew'); const t=[]; if(cr&&cr.selectedOptions[0]) t.push(cr.selectedOptions[0].textContent.trim()); if(sh&&sh.selectedOptions[0]) t.push(sh.selectedOptions[0].textContent.trim().split(' ')[0]); chip.textContent=t.join(' · '); chip.hidden=!t.length; }catch(e){} }
+  function hdUpd(){ try{ const sh=$$('shift'), cr=$$('crew'); const t=[]; if(cr&&cr.selectedOptions[0]) t.push(cr.selectedOptions[0].textContent.trim()); if(sh&&sh.selectedOptions[0]) t.push(sh.selectedOptions[0].textContent.trim().split(' ')[0]); { const sy=$$('system'); const SN={w2r1:'ساعتين/ساعة',w2r2:'ساعتين/ساعتين',w1r1:'ساعة/ساعة',auto:'تلقائي',rot:'تناوب'}; if(sy&&SN[sy.value]) t.push(SN[sy.value]); } chip.textContent=t.join(' · '); chip.hidden=!t.length; }catch(e){} }
   // 2) coverage bar
   const cov=$$('covBar'); let covExp=false; try{ covExp=localStorage.getItem('covExp')==='1'; }catch(e){}
   function covDec(){ if(!cov) return; cov.classList.toggle('exp',covExp); const row=cov.querySelector('.cvh'); if(!row||row.querySelector('.cvTg')) return; const st=cov.querySelector('.cvs'); const ok=st&&st.classList.contains('ok'); const b=document.createElement('button'); b.type='button'; b.className='cvTg '+(ok?'ok':'bad'); b.setAttribute('aria-label','تفاصيل التغطية'); b.innerHTML=(ok?'✔':'⚠')+'<small>'+(covExp?'▴':'▾')+'</small>'; row.appendChild(b); setBar(); }
@@ -5045,31 +5206,60 @@ setInterval(() => { try { if (S && S.people.length) renderCovBar(Engine.analyze(
 (function(){
   const mq=matchMedia('(min-width: 1000px)');
   let opened=false;
-  function openAll(){ if(opened) return; opened=true;
-    document.querySelectorAll('main .tp details').forEach(d=>{ const sm=d.querySelector('summary'); if(sm&&/ℹ️/.test(sm.textContent)) return; if(d.id==='anaDet') return; d.open=true; }); }
-  const main=document.querySelector('main'); let c1=null, c2=null, marks={};
-  const P=k=>document.querySelector('.tp[data-tab="'+k+'"]');
-  function wrap(){ if(c1) return; c1=document.createElement('div'); c1.className='dcol'; c2=document.createElement('div'); c2.className='dcol';
-    ['people','set','tables','edit','share'].forEach(k=>{ const el=P(k); if(!el) return; const m=document.createComment('tp-'+k); el.before(m); marks[k]=m; });
-    const first=P('people'); first.before(c1); c1.after(c2);
-    ['people','set','share'].forEach(k=>{ const el=P(k); if(el) c1.appendChild(el); }); ['tables','edit'].forEach(k=>{ const el=P(k); if(el) c2.appendChild(el); }); }
-  function unwrap(){ if(!c1) return; Object.keys(marks).forEach(k=>{ const el=P(k); if(el&&marks[k]) marks[k].replaceWith(el); }); c1.remove(); c2.remove(); c1=c2=null; marks={}; }
-  function apply(){ const on=mq.matches; document.body.classList.toggle('desk',on); if(on){ wrap(); openAll(); try{ renderAll(); }catch(_){} } else unwrap(); }
+  function openSome(){ if(opened) return; opened=true; ['listDet','gridCard','postDet','statDet'].forEach(id=>{ const d=document.getElementById(id); if(d) d.open=true; }); }
+  function apply(){ const on=mq.matches; document.body.classList.toggle('desk',on); if(on){ openSome(); const sh=document.getElementById('nowSheet'); if(sh) sh.style.removeProperty('--nwB'); } }
   try{ mq.addEventListener('change',apply); }catch(_){ try{ mq.addListener(apply); }catch(__){} }
-  // bottom bar on desktop: jump to the section instead of switching tabs
   const bar=document.getElementById('expBar');
-  if(bar) bar.addEventListener('click',e=>{
-    if(!document.body.classList.contains('desk')) return;
-    const t=e.target.closest('.tabB'); if(!t) return; const k=t.dataset.t; if(k==='now') return;
-    const pane=document.querySelector('main .tp[data-tab="'+(k==='share'?'set':k)+'"]'); if(!pane) return;
-    e.stopImmediatePropagation(); e.preventDefault();
-    const sh=document.getElementById('nowSheet'); if(sh&&!sh.hidden){ const x=document.getElementById('nwX'); if(x) x.click(); }
-    if(k==='edit'){ const g=document.getElementById('gridCard'); if(g) g.open=true; }
-    const top=pane.getBoundingClientRect().top+scrollY-((document.getElementById('covBar')||{}).offsetHeight||0)-70;
-    window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
-    bar.querySelectorAll('.tabB').forEach(b=>b.classList.toggle('dOn',b===t));
-  },true);
+  if(bar) bar.addEventListener('click',e=>{ if(!document.body.classList.contains('desk')) return; const t=e.target.closest('.tabB'); if(t&&t.dataset.t!=='now') setTimeout(()=>window.scrollTo({top:0}),0); });
+  try{ const _rd=renderDraft; renderDraft=function(){ const r=_rd.apply(this,arguments); try{ document.body.classList.toggle('draftOn',!!draftOn); }catch(_){} return r; }; }catch(_){}
   apply();
+})();
+</script>
+<script>
+(function(){
+  const $$=id=>document.getElementById(id);
+  const chip=document.querySelector('header .hChip'); if(!chip) return;
+  const SYS=[['w2r1','ساعتين / ساعة','3 ساعات راحة لكل فرد'],['w2r2','ساعتين / ساعتين','نص الأفراد يرتاحون'],['w1r1','ساعة / ساعة','تبديل كل ساعة'],['auto','تلقائي','أفضل توزيع'],['rot','تناوب','راحة متساوية بالدقائق']];
+  const SH=[['morning','صباحية','06:00 – 14:00'],['evening','مسائية','14:00 – 22:00'],['night','ليلية','22:00 – 06:00']];
+  const CREW=['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة'];
+  const sysShort=k=>(SYS.find(x=>x[0]===k)||['',''])[1].replace(/\s/g,'');
+  chip.setAttribute('role','button'); chip.tabIndex=0; chip.title='غيّر الوردية والمناوبة والنظام';
+  // show the system in the chip too
+  function upd(){ try{ const cr=$$('crew'), sh=$$('shift'), sy=$$('system'); const t=[];
+      if(cr&&cr.selectedOptions[0]) t.push(cr.selectedOptions[0].textContent.trim());
+      if(sh&&sh.selectedOptions[0]) t.push(sh.selectedOptions[0].textContent.trim().split(' ')[0]);
+      if(sy) t.push(sysShort(sy.value));
+      chip.textContent=t.join(' · '); chip.hidden=false; }catch(e){} }
+  const sh=document.createElement('div'); sh.id='hdSheet'; sh.hidden=true; sh.className='noprint';
+  document.body.appendChild(sh);
+  function cov(){ try{ const A=Engine.analyze(cfgE(),ids(),S.breaks), sa=shortAll(A); return sa.n?'<div class="st bad">⚠ فيه نقص في '+sa.n+(sa.n===1?' ساعة':' ساعات')+'</div>':(S.breaks.length?'<div class="st">✔ التغطية سليمة</div>':''); }catch(e){ return ''; } }
+  function draw(){ const cr=$$('crew').value, shv=$$('shift').value, sy=$$('system').value;
+    sh.innerHTML='<div class="box"><div class="hd"><b>⚙ الوردية والنظام</b><button type="button" class="sec" data-x="1">✔ تم</button></div>'+
+      '<p class="lbl">النظام (يتغيّر الجدول على طول)</p><div class="chips c2">'+SYS.map(x=>'<button type="button" class="sec'+(x[0]===sy?' on':'')+'" data-s="'+x[0]+'">'+x[1]+'<small>'+x[2]+'</small></button>').join('')+'</div>'+
+      '<p class="lbl">المناوبة</p><div class="chips c3">'+SH.map(x=>'<button type="button" class="sec'+(x[0]===shv?' on':'')+'" data-h="'+x[0]+'">'+x[1]+'<small dir="ltr">'+x[2]+'</small></button>').join('')+'</div>'+
+      '<p class="lbl">الوردية</p><div class="chips c3">'+CREW.map((n,i)=>'<button type="button" class="sec'+(String(i+1)===cr?' on':'')+'" data-c="'+(i+1)+'">'+n+'</button>').join('')+'</div>'+
+      cov()+'</div>'; }
+  function open(){ draw(); sh.hidden=false; }
+  function apply(o,label){
+    snapshot();
+    if(o.crew!=null){ $$('crew').value=o.crew; S.crew=+o.crew; save(); renderAll(); upd(); draw(); msg(label,'ok'); return; }
+    if(o.shift!=null) $$('shift').value=o.shift; if(o.system!=null) $$('system').value=o.system;
+    if(!readSettings()) return;
+    let r=null; if(S.people.length) r=doGenerate();
+    save(); renderAll(); upd(); draw();
+    msg(label+(r&&r.notes&&r.notes.length?' '+r.notes.join(' '):''),(r&&r.level&&r.level!=='ok')?'warn':'ok',['↩ تراجع',()=>{ undo(); upd(); if(!sh.hidden) draw(); }]);
+  }
+  chip.addEventListener('click',()=>{ try{buzz();}catch(_){} open(); });
+  chip.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } });
+  sh.addEventListener('click',e=>{ const b=e.target.closest('button'); if(e.target===sh||(b&&b.dataset.x)){ sh.hidden=true; return; } if(!b) return; try{buzz();}catch(_){}
+    if(b.dataset.s){ if(b.dataset.s===$$('system').value) return; apply({system:b.dataset.s},'🔁 النظام صار «'+(SYS.find(x=>x[0]===b.dataset.s)||[,''])[1]+'»'+(S.people.length?' وانعاد ترتيب الجدول.':'.')); }
+    else if(b.dataset.h){ if(b.dataset.h===$$('shift').value) return; apply({shift:b.dataset.h},'🔁 المناوبة صارت '+(SH.find(x=>x[0]===b.dataset.h)||[,''])[1]+'.'); }
+    else if(b.dataset.c){ if(b.dataset.c===$$('crew').value) return; apply({crew:b.dataset.c},'✔ الوردية '+CREW[+b.dataset.c-1]+'.'); }
+  });
+  try{ const _ra=renderAll; renderAll=function(){ const r=_ra.apply(this,arguments); try{ upd(); }catch(_){} return r; }; }catch(_){}
+  ['shift','crew','system'].forEach(id=>{ const e=$$(id); if(e) e.addEventListener('change',()=>setTimeout(upd,60)); });
+  window.__hd={open,upd};
+  upd();
 })();
 </script>
 
