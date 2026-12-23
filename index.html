@@ -955,6 +955,46 @@ body:not(.desk) #postTable td.pcEd input.pcIn{font-size:16px;padding:0;min-heigh
 body:not(.desk) .fitBtn[data-fit=postTable]{display:none}
 table.pt td.pcEd{outline:3px solid var(--brand);outline-offset:-3px;background:#fff!important;color:#2b2820!important}
 table.pt td.pcEd input.pcIn{min-height:50px;font-size:16px;font-weight:800;color:#2b2820}
+#lrSheet{position:fixed;inset:0;z-index:85;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(0,0,0,.35)}
+#lrSheet[hidden]{display:none}
+#lrSheet .box{background:var(--bg);border-radius:18px 18px 0 0;max-height:88vh;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.25);padding:10px 12px 14px;width:100%;max-width:640px;margin:0 auto;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+#lrSheet .hd{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+#lrSheet .hd b{flex:1;color:var(--h2);font-size:1rem}
+#lrSheet .hd button{min-height:40px;padding:0 14px;border-radius:12px;font-weight:800}
+#lrSheet .lbl{margin:10px 0 6px;font-size:.78rem;font-weight:800;color:var(--muted)}
+#lrSheet .chips{display:grid;gap:6px}
+#lrSheet .chips.c3{grid-template-columns:repeat(3,1fr)}
+#lrSheet .chips.c2{grid-template-columns:repeat(2,1fr)}
+#lrSheet .chips button{min-height:48px;border-radius:14px;font-weight:800;font-size:.9rem;padding:0 6px}
+#lrSheet .chips button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+#lrSheet .chips button small{display:block;font-size:.68rem;font-weight:700;opacity:.75}
+#lrSheet .st{margin-top:10px;padding:8px 10px;border-radius:10px;font-size:.84rem;font-weight:800;background:#eef6ef;color:#1d6b3a}
+#lrSheet .st.bad{background:#fdecea;color:var(--bad)}
+#lrSheet .chips.c3 button{font-size:.86rem}
+#lrSheet .nt{font-size:.76rem;color:var(--muted);margin:8px 0 0}
+#lrSheet .go{width:100%;min-height:50px;margin-top:12px;font-weight:800}
+.bLast{margin:8px 0;padding:8px;border:1px dashed var(--line);border-radius:12px}
+.bLast .bLh{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.86rem}
+.bLast .bLh select{flex:0 0 auto;width:auto;min-height:36px;margin:0;font-size:.82rem}
+.bLast .chs{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.bLast .chs button{min-height:36px;margin:0;padding:0 12px;border-radius:999px;font-size:.84rem;background:var(--away1);color:inherit;border:1px solid var(--line)}
+.bLast .chs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.bLast small{display:block;color:var(--muted);font-size:.74rem;margin-top:4px}
+#lrOpen{margin-inline-start:6px}
+@media print{#lrSheet,.bLast{display:none!important}}
+
+table.pt td.pfWrap{padding:0!important;background:transparent!important;border:0!important;height:auto!important}
+table.pt table.pfT{width:100%!important;min-width:0!important;margin:0}
+table.pt table.pfT td.fill{width:30%}
+table.pt table.pfT th.time{width:20%}
+body:not(.desk) #postTable table.pfT{width:calc(100% + 6px)!important;margin:-3px;table-layout:fixed}
+table.pt table.pfT th.time{min-width:0!important}
+table.pt table.pfT td{min-width:0!important}
+
+header h1{font-size:.9rem!important;flex:0 0 auto!important;overflow:visible!important;text-overflow:clip!important}
+header{flex-wrap:nowrap!important}
+header .hChip{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:360px){header h1{font-size:.8rem!important}}
 </style>
 
 <script>(function(){var u=navigator.userAgent||"";if(/iP(hone|ad|od)/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))document.documentElement.classList.add("ios");})();document.documentElement.setAttribute("dir","rtl");document.documentElement.setAttribute("lang","ar");</script>
@@ -966,7 +1006,7 @@ table.pt td.pcEd input.pcIn{min-height:50px;font-size:16px;font-weight:800;color
 <div id="qMenu" class="noprint" hidden><button type="button" data-a="rev">عكس الجدول (قلب الترتيب)</button><button type="button" data-a="copy">نسخ نص الجدول للواتساب</button><button type="button" data-a="clear" id="qClear" class="dng">مسح كل البيانات</button></div>
 <div id="qNav" class="noprint" hidden><button type="button" data-n="mainTable"><span class="mnName">جدول التوزيع</span></button><button type="button" data-n="postTable"><span class="pnName">المنصات الأخرى</span></button><button type="button" data-n="gridCard">الجدول اليدوي (ترتيب الساعات)</button><button type="button" data-n="top">أعلى الصفحة</button><button type="button" data-n="bottom">أسفل الصفحة</button></div>
 <div id="expBar" class="noprint"><button type="button" class="sec ic" id="qUndo" title="تراجع — اضغط مطولاً للإعادة" aria-label="تراجع، واضغط مطولاً للإعادة"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span><span class="lb">تراجع</span><span class="rdot" aria-hidden="true">↻</span></button><button type="button" class="sec ic" id="qGen" title="إنشاء الجدول" aria-label="إنشاء الجدول"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12A9 9 0 0 1 18.5 5.8L21 8"/><path d="M21 3v5h-5"/><path d="M3 21v-5h5"/></svg></span><span class="lb">إنشاء</span></button><button type="button" class="sec ic" id="qAdd" title="إضافة اسم" aria-label="إضافة اسم"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2"/><path d="M19 14v6M16 17h6"/></svg></span><span class="lb">إضافة</span></button><button type="button" class="sec ic" id="qView" title="معاينة" aria-label="معاينة"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="lb">معاينة</span></button><button type="button" class="sec ic" id="qShareBar" title="مشاركة" aria-label="مشاركة" hidden><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span><span class="lb">مشاركة</span></button><button type="button" class="sec ic" id="qGo" title="انتقال سريع" aria-label="انتقال سريع"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/><path d="m16 15 3 3 3-3" transform="translate(-2 0)"/></svg></span><span class="lb">انتقال</span></button><button type="button" class="sec ic" id="qMore" aria-label="المزيد"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/></svg></span><span class="lb">المزيد</span></button></div>
-<div id="gcMenu" class="noprint" hidden></div><div id="pcBar" class="noprint" hidden></div>
+<div id="gcMenu" class="noprint" hidden></div><div id="pcBar" class="noprint" hidden></div><div id="lrSheet" class="noprint" hidden></div>
 <div id="covBar" class="noprint" aria-label="عدد المتواجدين لكل ساعة"></div>
 
 <main>
@@ -1029,7 +1069,7 @@ table.pt td.pcEd input.pcIn{min-height:50px;font-size:16px;font-weight:800;color
         <button id="addNames" style="flex:none">إضافة</button>
       </div>
     </div>
-    <button type="button" class="sec" id="bOpen" style="width:100%;margin-bottom:8px">📋 إدخال دفعة: على رأس العمل / في راحة</button>
+    <button type="button" class="sec" id="bOpen" style="width:100%;margin:14px 0 8px">📋 إدخال دفعة: على رأس العمل / في راحة</button>
     <div id="bBox" class="card noprint" hidden>
       <div class="bHd">إدخال الأسماء دفعة واحدة</div>
       <div class="bRow"><label for="bHour">الحالة في الساعة</label><select id="bHour"></select></div>
@@ -1037,6 +1077,7 @@ table.pt td.pcEd input.pcIn{min-height:50px;font-size:16px;font-weight:800;color
         <div class="bCol bw"><label for="bWork">🟫 على رأس العمل</label><textarea id="bWork" rows="5" placeholder="اسم في كل سطر"></textarea></div>
         <div class="bCol br"><label for="bRest">☕ في راحة</label><textarea id="bRest" rows="5" placeholder="اسم في كل سطر"></textarea></div>
       </div>
+      <div class="bLast"><div class="bLh">🕘 بريك آخر الدوام <select id="bLastN"><option value="1">آخر ساعة</option><option value="2">آخر ساعتين</option></select></div><div class="chs" id="bLastChips"></div><small>اختياري: اضغط على اللي تبي بريكهم يكون آخر الدوام.</small></div>
       <label class="bChk"><input type="checkbox" id="bReplace" checked> استبدال القائمة الحالية (من لا يُذكر يُحذف)</label>
       <div id="bSum" class="bSum"></div>
       <div style="display:flex;gap:8px"><button type="button" id="bApply" style="flex:2">اعتماد وترتيب تلقائي</button><button type="button" class="sec" id="bFill" style="flex:1">تعبئة من الحالي</button><button type="button" class="sec" id="bClose" style="flex:1">إغلاق</button></div>
@@ -1069,7 +1110,7 @@ table.pt td.pcEd input.pcIn{min-height:50px;font-size:16px;font-weight:800;color
 
   <section class="card">
     <h2><span class="mnName">جدول التوزيع</span></h2>
-    <button type="button" class="sec small fitBtn noprint" data-fit="mainTable">⤢ ملاءمة الجدول للشاشة</button>
+    <button type="button" class="sec small fitBtn noprint" data-fit="mainTable">⤢ ملاءمة الجدول للشاشة</button><button type="button" class="sec small noprint" id="lrOpen">🕘 بريك آخر الدوام</button>
     <div class="wrap"><table class="main" id="mainTable"></table></div>
     <div id="swNotes"></div>
     <div class="legend">
@@ -2631,15 +2672,15 @@ function pcSave(rs) {
   const tot = rs.reduce((t, [a, b]) => t + b - a, 0);
   msg(v ? `${v} في ${pn} · ${pcDur(tot)}${rs.length > 1 ? ' بالتناوب' : ''}` : `انمسحت الخانة في ${pn}.`, 'ok');
 }
-function pcDisarm() { document.querySelectorAll('#postTable td.pcArm').forEach(x => x.classList.remove('pcArm')); PC.arm = null; }
-document.addEventListener('pointerdown', e => { if (PC.arm && !(e.target.closest && e.target.closest('#postTable td.pcArm'))) pcDisarm(); }, true);
+function pcDisarm() { document.querySelectorAll('#postTable .pcArm').forEach(x => x.classList.remove('pcArm')); PC.arm = null; }
+document.addEventListener('pointerdown', e => { if (PC.arm && !(e.target.closest && e.target.closest('#postTable .pcArm'))) pcDisarm(); }, true);
 function openPostInline(btn) {
   const key = btn.dataset.post + ':' + btn.dataset.h0;
-  if (PC.arm !== key) { if (PC.td) pcClose(); pcDisarm(); PC.arm = key; btn.closest('td').classList.add('pcArm'); return; }
+  if (PC.arm !== key) { if (PC.td) pcClose(); pcDisarm(); PC.arm = key; (btn.closest('.pfP') || btn.closest('td')).classList.add('pcArm'); return; }
   pcDisarm();
   if (PC.td) pcClose();
   const po = S.posts.find(x => x.id === parseInt(btn.dataset.post, 10)); if (!po) return;
-  const a = parseInt(btn.dataset.h0, 10), b = parseInt(btn.dataset.h1, 10), c = postHour(po, a), td = btn.closest('td');
+  const a = parseInt(btn.dataset.h0, 10), b = parseInt(btn.dataset.h1, 10), c = postHour(po, a), td = btn.closest('.pfP') || btn.closest('td');
   const w = ({ w2r2: 2, w4r4: 4, w1r1: 1 })[po.sys] || (b - a), row = [...btn.closest('tr').querySelectorAll('button.pcell')];
   const ordn = ['الأولى', 'الثانية', 'الثالثة', 'الرابعة', 'الخامسة', 'السادسة', 'السابعة', 'الثامنة'];
   Object.assign(PC, { po, a, b, td, btn, orig: c.names.join('، ') });
@@ -2682,6 +2723,87 @@ function pcInit() {
   });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pcInit); else pcInit();
+
+const LR = { sel: new Set(), tsel: new Set(), n: 0 };
+function lrHours(n) { return n === 2 ? [6, 7] : [7]; }
+function lrDefN() { return S.settings.system === 'w2r2' ? 2 : 1; }
+function lrRests(id, n) { return lrHours(n).some(h => hourCover(id, h) > 0); }
+function setLastRest(pids, n, hFix) {
+  const slots = S.people.filter(p => lrRests(p.id, n)).length;
+  const want = new Set(pids), sig = p => JSON.stringify([winH(p), !!p.w3, !!p.sp, effNoRest(p), p.extra || 0]);
+  const exIds = new Set((S.exclude || []).flat()), st = id => Number.isInteger(hFix) ? hourCover(id, hFix) > 0 : 0;
+  const swapLocks = (a, b) => { if (!S.locks) return; for (let h = 0; h < 8; h++) { const ka = a + '_' + h, kb = b + '_' + h, va = S.locks[ka], vb = S.locks[kb]; delete S.locks[ka]; delete S.locks[kb]; if (vb !== undefined) S.locks[ka] = vb; if (va !== undefined) S.locks[kb] = va; } };
+  for (let pass = 0; pass < 3; pass++) {
+    const ins = S.people.filter(p => want.has(p.id) && !lrRests(p.id, n));
+    ins.forEach(i => {
+      const o = S.people.find(o => !want.has(o.id) && lrRests(o.id, n) && sig(o) === sig(i) && st(o.id) === st(i.id) && !exIds.has(o.id) && !exIds.has(i.id));
+      if (!o) return;
+      S.breaks.forEach(b => { if (b.person === o.id) b.person = i.id; else if (b.person === i.id) b.person = o.id; });
+      if (!Number.isInteger(hFix)) swapLocks(o.id, i.id);
+    });
+  }
+  const sys = S.settings.system;
+  if (sys !== 'w1r1' && sys !== 'w2r2' && sys !== 'rot') {
+    const first = id => { const b = S.breaks.filter(x => x.person === id).map(x => x.s); return b.length ? Math.min(...b) : 9999; };
+    const idx = new Map(S.people.map((p, i) => [p.id, i])); S.people.sort((a, b) => first(a.id) - first(b.id) || idx.get(a.id) - idx.get(b.id));
+  }
+  const ok = pids.filter(id => lrRests(id, n)), bad = pids.filter(id => !lrRests(id, n));
+  return { ok: ok.map(nameOf), bad: bad.map(nameOf), slots, fix: Number.isInteger(hFix) };
+}
+function lrMsg(r, n, pre) {
+  const lb = n === 2 ? 'آخر ساعتين' : 'آخر ساعة';
+  let t = (pre || '') + (r.ok.length ? `🕘 بريك ${lb}: ${r.ok.join('، ')}.` : '');
+  if (r.bad.length) t += ` ما قدرت أخلي بريك ${r.bad.join('، ')} ${lb}` + (r.ok.length + r.bad.length > r.slots ? ` — ${lb} فيها مكان لـ ${r.slots} بس.` : r.fix ? ' — حالتهم في الساعة المختارة ما تسمح بهالنظام.' : ' — ما في بديل يناسب نفس ساعات حضورهم بدون ما تنكسر التغطية.');
+  msg(t.trim(), r.bad.length ? 'warn' : 'ok');
+}
+function bLastRender() {
+  const box = $('bLastChips'); if (!box) return;
+  const { w, r } = bParse(), all = w.concat(r);
+  [...LR.sel].forEach(k => { if (!all.some(n => lc(n) === k)) LR.sel.delete(k); });
+  box.innerHTML = all.length ? all.map(n => `<button type="button" data-bl="${esc(lc(n))}" class="${LR.sel.has(lc(n)) ? 'on' : ''}">${esc(n)}</button>`).join('') : '<small>اكتب الأسماء فوق أول.</small>';
+}
+const _bSummary = bSummary; bSummary = function () { _bSummary(); try { bLastRender(); } catch (e) { } };
+const _bOpen = bOpen; bOpen = function () { $('bLastN').value = String(lrDefN()); _bOpen(); };
+const _bApply = bApply; bApply = function () {
+  const names = [...LR.sel], n = +$('bLastN').value || 1, h = +$('bHour').value || 0;
+  _bApply(); LR.sel.clear(); bLastRender();
+  if (!names.length || !$('bBox').hidden) return;
+  const pids = names.map(k => (S.people.find(p => lc(p.name) === k) || {}).id).filter(x => x != null);
+  const r = setLastRest(pids, n, h); save(); renderAll(); lrMsg(r, n, 'تم الإدخال. ');
+};
+function lrOpen() {
+  LR.n = LR.n || lrDefN(); LR.tsel = new Set(S.people.filter(p => lrRests(p.id, LR.n)).map(p => p.id)); lrRender(); $('lrSheet').hidden = false; document.body.classList.add('nwOpen');
+}
+function lrClose() { $('lrSheet').hidden = true; document.body.classList.remove('nwOpen'); }
+function lrRender() {
+  const ppl = S.people.filter(p => !p.absent && lrHours(LR.n).some(h => presentAt(p, h)));
+  const cnt = [...LR.tsel].length;
+  $('lrSheet').innerHTML = `<div class="box"><div class="hd"><b>🕘 منو بريكه آخر الدوام؟</b><button type="button" class="sec" data-lr="x">✕</button></div>
+    <div class="chips c2"><button type="button" data-lrn="1" class="${LR.n === 1 ? 'on' : 'sec'}">آخر ساعة<small>${L(clock(7 * 60) + '–' + clock(8 * 60))}</small></button><button type="button" data-lrn="2" class="${LR.n === 2 ? 'on' : 'sec'}">آخر ساعتين<small>${L(clock(6 * 60) + '–' + clock(8 * 60))}</small></button></div>
+    <div class="lbl">اختار الأفراد (${cnt})</div>
+    <div class="chips c3">${ppl.map(p => `<button type="button" data-lrp="${p.id}" class="${LR.tsel.has(p.id) ? 'on' : 'sec'}">${esc(p.name)}</button>`).join('')}</div>
+    <p class="nt">المختارين ياخذون بريك آخر الدوام بدال غيرهم، وباقي الجدول يتعدّل بروحه. التغطية والحدود تظل نفسها.</p>
+    <button type="button" class="go" data-lr="go">رتّب الجدول</button></div>`;
+}
+function lrInit() {
+  const sh = $('lrSheet'); if (!sh) return;
+  sh.addEventListener('click', e => {
+    if (e.target === sh) return lrClose();
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.lrn) { LR.n = +t.dataset.lrn; LR.tsel = new Set(S.people.filter(p => lrRests(p.id, LR.n)).map(p => p.id)); return lrRender(); }
+    if (t.dataset.lrp) { const id = +t.dataset.lrp; LR.tsel.has(id) ? LR.tsel.delete(id) : LR.tsel.add(id); try { buzz(); } catch (_) { } return lrRender(); }
+    if (t.dataset.lr === 'x') return lrClose();
+    if (t.dataset.lr === 'go') {
+      if (!S.breaks.length) { lrClose(); return msg('أنشئ الجدول أول.', 'warn'); }
+      snapshot(); const pids = [...LR.tsel], r = setLastRest(pids, LR.n, null); save(); renderAll(); lrClose();
+      if (!pids.length) return msg('ما اخترت أحد.', 'warn');
+      lrMsg(r, LR.n);
+    }
+  });
+  const o = $('lrOpen'); if (o) o.addEventListener('click', lrOpen);
+  const bc = $('bLastChips'); if (bc) bc.addEventListener('click', e => { const t = e.target.closest('[data-bl]'); if (!t) return; const k = t.dataset.bl; LR.sel.has(k) ? LR.sel.delete(k) : LR.sel.add(k); bLastRender(); });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lrInit); else lrInit();
 function openPostMenu(btn) {
   const po = S.posts.find(x => x.id === parseInt(btn.dataset.post, 10)); if (!po) return;
   const a = parseInt(btn.dataset.h0, 10), b = parseInt(btn.dataset.h1, 10), c = postHour(po, a), m = $('gcMenu');
@@ -2818,7 +2940,10 @@ function postsGrid(editable) {
   S.posts.forEach(po => { for (let k = 1; k < 8; k++) if (postNames(po, k).join('،') !== postNames(po, k - 1).join('،')) cuts.add(k); });
   const cs = [...cuts].sort((a, b) => a - b), cols = cs.slice(0, -1).map((a, i) => [a, cs[i + 1]]);
   let h = `<thead><tr><th class="time">الوقت</th>${cols.map(([a, b]) => `<th>${L(clock(a * 60))} - ${L(clock(b * 60))}</th>`).join('')}</tr></thead><tbody>`;
+  const isFull = po => { const n0 = postNames(po, 0); if (n0.length !== 1) return false; for (let k = 0; k < 8; k++) { const c = postHour(po, k); if (c.bad || c.names.join('،') !== n0.join('،')) return false; } return true; };
+  const fulls = S.posts.filter(isFull), packF = fulls.length >= 2, fset = new Set(packF ? fulls.map(p => p.id) : []);
   S.posts.forEach((po, pi) => {
+    if (fset.has(po.id)) return;
     h += `<tr><th class="time">${esc(po.name)}${editable && po.sys !== 'full' ? `<button type="button" class="pFlip noprint" data-act="postFlip" data-id="${po.id}" aria-label="قلب ترتيب ${esc(po.name)}" title="قلب الترتيب">⇄ قلب</button>` : ''}</th>`;
     const mcols = []; cols.forEach(([b0, b1]) => { const l = mcols[mcols.length - 1], k = postHour(po, b0).key; if (editable && l && l.k === k && postNames(po, b0).length) { l.b1 = b1; l.n++; } else mcols.push({ b0, b1, k, n: 1 }); });
     mcols.forEach(({ b0, b1, n }) => {
@@ -2830,6 +2955,7 @@ function postsGrid(editable) {
     });
     h += '</tr>';
   });
+  if (packF) for (let i = 0; i < fulls.length; i += 2) { const pr = fulls.slice(i, i + 2); h += `<tr><td colspan="${cols.length + 1}" class="pfWrap"><table class="main pt pfT"><tbody><tr>${pr.map(po => { const n = esc(postNames(po, 0)[0]); return `<th class="time">${esc(po.name)}</th><td class="fill" colspan="${pr.length === 1 ? 3 : 1}">${editable ? `<button type="button" class="pcell" data-act="pcell" data-post="${po.id}" data-h0="0" data-h1="8"><span class="pn">${n}</span></button>` : n}</td>`; }).join('')}</tr></tbody></table></td></tr>`; }
   return { html: h + '</tbody>', warn };
 }
 function postsGridOld(editable) {
